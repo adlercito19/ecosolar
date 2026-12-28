@@ -1,0 +1,743 @@
+[
+ {
+  "name": "Módulo WiFi Gospower para Monitoreo de Inversores desde el Celular",
+  "category": "INVERTER",
+  "model": "GOSPOWER-WIFI",
+  "brand": "Gospower",
+  "modelEvidence": "Supplier page SKU GOSPOWER-WIFI; WiFi monitoring accessory for Gospower inverters",
+  "candidates": [],
+  "specs": null,
+  "source": null,
+  "datasheetUrl": null,
+  "notes": "Accessory, not an inverter. Should be excluded from inverter catalog."
+ },
+ {
+  "name": "Inversor Cargador Gospower 8000W 48V Doble MPPT PV500V Paralelo IP54 | GPEO-08KL1-4V1",
+  "category": "INVERTER",
+  "model": "GPEO-08KL1-4V1",
+  "brand": "Gospower",
+  "modelEvidence": "Supplier SKU GPEO-08KL1-4V1; Gospower datasheet GPEO-08KL1-4V1/12KL1 linked from product page",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 8000,
+   "acPeakPowerW": 16000,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": 500,
+   "mppts": [
+    {
+     "vMinV": 85,
+     "vMaxV": 450,
+     "maxInputCurrentA": 27,
+     "maxShortCircuitCurrentA": 32,
+     "maxStrings": 2
+    },
+    {
+     "vMinV": 85,
+     "vMaxV": 450,
+     "maxInputCurrentA": 27,
+     "maxShortCircuitCurrentA": 32,
+     "maxStrings": 2
+    }
+   ],
+   "maxPvPowerW": 16000,
+   "efficiency": 0.98,
+   "efficiencyType": "peak",
+   "batteryVoltageV": 48,
+   "maxChargeCurrentA": 160,
+   "maxChargeCurrentScope": "battery max charge current (PV+AC combined per datasheet 'Max. charge/discharge current 160A/180A')",
+   "rcdType": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://ecosolarperu.com/wp-content/uploads/2026/11/ficha-tecnica-inversor-gospower-gpeo-08kl1-4v1-12kl1.pdf",
+  "notes": "Single-phase unit (EU Single Phase series); parallel up to 9 units 1-ph or 12 units 3-ph — input phases=3 was wrong. Surge 16000VA 5s. maxPvPowerW is 'recommended max PV input power'. AC voltage 220/230/240 Vac. Datasheet is Gospower-branded PDF hosted by supplier."
+ },
+ {
+  "name": "Inversor Cargador Gospower 3600W 24V MPPT PV500V Paralelo IP54 | GPEO-03K6L1-4V1",
+  "category": "INVERTER",
+  "model": "GPEO-03K6L1-4V1",
+  "brand": "Gospower",
+  "modelEvidence": "Supplier SKU GPEO-03K6L1-4V1; Gospower catalog page (column GPEO-3K6L1-4V1) linked as ficha técnica",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 3600,
+   "acPeakPowerW": 6000,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": 500,
+   "mppts": [
+    {
+     "vMinV": 70,
+     "vMaxV": 425,
+     "maxInputCurrentA": 18,
+     "maxShortCircuitCurrentA": 20,
+     "maxStrings": 1
+    }
+   ],
+   "maxPvPowerW": 4500,
+   "efficiency": 0.95,
+   "efficiencyType": "peak",
+   "batteryVoltageV": 24,
+   "maxChargeCurrentA": 125,
+   "maxChargeCurrentScope": "battery max charge current (combined; supplier says solar + red)",
+   "rcdType": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://ecosolarperu.com/wp-content/uploads/2026/11/gospower-new-energy-product-catalog-20260525-10-scaled.jpg",
+  "notes": "Single-phase unit; parallel up to 12 (1-ph or 3-ph) — input phases=3 was wrong. Input maxChargeCurrentA=18 was the PV MPPT current, not battery charge. Surge 6000VA 2s. MPPT start-up 75V. Datasheet is a Gospower catalog page image (JPG) hosted by supplier."
+ },
+ {
+  "name": "Inversor Cargador Gospower 1600W 12V MPPT PV500V IP54 | GPEO-1K6L1-4V1",
+  "category": "INVERTER",
+  "model": "GPEO-1K6L1-4V1",
+  "brand": "Gospower",
+  "modelEvidence": "Supplier SKU GPEO-1K6L1-4V1; Gospower datasheet image for GPEO-1K6L1-4V1 linked from page",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 1600,
+   "acPeakPowerW": 3200,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": 500,
+   "mppts": [
+    {
+     "vMinV": 35,
+     "vMaxV": 450,
+     "maxInputCurrentA": 20,
+     "maxShortCircuitCurrentA": 22,
+     "maxStrings": 1
+    }
+   ],
+   "maxPvPowerW": 3200,
+   "efficiency": 0.92,
+   "efficiencyType": "peak",
+   "batteryVoltageV": 12,
+   "maxChargeCurrentA": 80,
+   "maxChargeCurrentScope": "battery max charge current (datasheet 80A/145A charge/discharge)",
+   "rcdType": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://ecosolarperu.com/wp-content/uploads/2026/11/1921260421-01-scaled.jpg",
+  "notes": "Rated 1600W/2000VA; surge 3200VA 2s; no parallel. Input maxChargeCurrentA=20 was PV current. MPPT start-up 30V."
+ },
+ {
+  "name": "Inversor Híbrido Blue Carbon 12000W 48V Doble MPPT 160A | BCT-FXC-12KW",
+  "category": "INVERTER",
+  "model": "BCT-FXC-12KW",
+  "brand": "Blue Carbon",
+  "modelEvidence": "Supplier SKU BCT-FXC-12KW; Blue Carbon Technology datasheet 'MODEL BCT-FXC-12KW' linked from page",
+  "candidates": [],
+  "specs": {
+   "type": "HYBRID",
+   "acRatedPowerW": 12000,
+   "acPeakPowerW": 24000,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": 500,
+   "mppts": [
+    {
+     "vMinV": 60,
+     "vMaxV": 450,
+     "maxInputCurrentA": 22.5,
+     "maxShortCircuitCurrentA": null,
+     "maxStrings": null
+    },
+    {
+     "vMinV": 60,
+     "vMaxV": 450,
+     "maxInputCurrentA": 22.5,
+     "maxShortCircuitCurrentA": null,
+     "maxStrings": null
+    }
+   ],
+   "maxPvPowerW": 15000,
+   "efficiency": 0.94,
+   "efficiencyType": "max (battery mode @48VDC)",
+   "batteryVoltageV": 48,
+   "maxChargeCurrentA": 160,
+   "maxChargeCurrentScope": "PV+AC combined (PV 160A, AC 160A, total 160A)",
+   "rcdType": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://ecosolarperu.com/wp-content/uploads/2026/11/ficha-tecnica-inversor-blue-carbon-bct-fxc-12kw.pdf",
+  "notes": "Datasheet header 'Hybrid inverter', feature 'Feed-in to grid'. Per-MPPT 22.5A when both used (15kW total); using one MPPT only: 27A/9kW. Isc and strings not stated. Surge 24kVA. Parallel: NA. IP21. AC 220/230/240V. Digits extracted by rendering PDF (font text layer garbled)."
+ },
+ {
+  "name": "Inversor Cargador Blue Carbon 6500W 48V MPPT 120A Paralelo | BCT-FXC-6.5KW-P",
+  "category": "INVERTER",
+  "model": "BCT-FXC-6.5KW-P",
+  "brand": "Blue Carbon",
+  "modelEvidence": "Supplier SKU BCT-FXC-6.5KW-P; Blue Carbon datasheet 'MODEL BCT-FXC-6.5KW-P'",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 6500,
+   "acPeakPowerW": 12000,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": 500,
+   "mppts": [
+    {
+     "vMinV": 60,
+     "vMaxV": 450,
+     "maxInputCurrentA": 27,
+     "maxShortCircuitCurrentA": null,
+     "maxStrings": null
+    }
+   ],
+   "maxPvPowerW": 9000,
+   "efficiency": 0.94,
+   "efficiencyType": "max (battery mode @48VDC)",
+   "batteryVoltageV": 48,
+   "maxChargeCurrentA": 120,
+   "maxChargeCurrentScope": "PV+AC combined (PV 120A, AC 120A, total 120A)",
+   "rcdType": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://ecosolarperu.com/wp-content/uploads/2026/11/ficha-tecnica-inversor-blue-carbon-bct-fxc-6-5kw-p.pdf",
+  "notes": "Datasheet header 'Off-grid Inverter'; parallel up to 9. Isc/strings not stated. AC 208/220/230/240V. IP21."
+ },
+ {
+  "name": "Inversor Híbrido Blue Carbon 4000W 24V MPPT 100A | BCT-FXC-4KW",
+  "category": "INVERTER",
+  "model": "BCT-FXC-4KW",
+  "brand": "Blue Carbon",
+  "modelEvidence": "Supplier SKU BCT-FXC-4KW; Blue Carbon datasheet 'MODEL BCT-FXC-4KW'",
+  "candidates": [],
+  "specs": {
+   "type": null,
+   "acRatedPowerW": 4000,
+   "acPeakPowerW": 7200,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": 500,
+   "mppts": [
+    {
+     "vMinV": 40,
+     "vMaxV": 450,
+     "maxInputCurrentA": 18,
+     "maxShortCircuitCurrentA": null,
+     "maxStrings": null
+    }
+   ],
+   "maxPvPowerW": 5000,
+   "efficiency": 0.927,
+   "efficiencyType": "max (battery mode @24VDC)",
+   "batteryVoltageV": 24,
+   "maxChargeCurrentA": 100,
+   "maxChargeCurrentScope": "PV+AC combined (PV 100A, AC 100A, total 100A)",
+   "rcdType": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://ecosolarperu.com/wp-content/uploads/2026/11/ficha-tecnica-inversor-blue-carbon-bct-fxc-4kw.pdf",
+  "notes": "type left null: datasheet says 'Both Off-grid and On-grid Mode' but, unlike the 12KW, does NOT list feed-in to grid — most likely OFF_GRID (grid as backup/charger only); supplier title says 'Híbrido'. MPPT range per manufacturer is 40-450V (supplier page says 60-450V — conflict, manufacturer used). Isc/strings not stated. Parallel NA."
+ },
+ {
+  "name": "Inversor Victron E. Phoenix 12/500VA 230V VE.Direct IEC",
+  "category": "INVERTER",
+  "model": "Phoenix Inverter 12/500 230V VE.Direct (IEC outlet)",
+  "brand": "Victron Energy",
+  "modelEvidence": "Product name 'Phoenix 12/500VA 230V VE.Direct IEC'; Victron Phoenix Inverter VE.Direct datasheet column 12/500",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 400,
+   "acPeakPowerW": 900,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": null,
+   "mppts": [],
+   "maxPvPowerW": null,
+   "efficiency": 0.9,
+   "efficiencyType": "max",
+   "batteryVoltageV": 12,
+   "maxChargeCurrentA": null,
+   "maxChargeCurrentScope": "no charger (inverter only)",
+   "rcdType": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://www.victronenergy.com/upload/documents/Datasheet-Phoenix-Inverter-VE.Direct-250VA-1200VA-EN.pdf",
+  "notes": "Pure battery inverter, no PV input, no charger. 500VA / 400W cont. at 25°C (350W at 40°C). Peak 900W. DC input 9.2-17V. IP21."
+ },
+ {
+  "name": "Inversor Victron Phoenix 12V 375VA 230V VE.Direct",
+  "category": "INVERTER",
+  "model": "Phoenix Inverter 12/375 230V VE.Direct",
+  "brand": "Victron Energy",
+  "modelEvidence": "Product name 'Phoenix 12V 375VA 230V VE.Direct'; Victron datasheet column 12/375",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 300,
+   "acPeakPowerW": 700,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": null,
+   "mppts": [],
+   "maxPvPowerW": null,
+   "efficiency": 0.89,
+   "efficiencyType": "max",
+   "batteryVoltageV": 12,
+   "maxChargeCurrentA": null,
+   "maxChargeCurrentScope": "no charger (inverter only)",
+   "rcdType": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://www.victronenergy.com/upload/documents/Datasheet-Phoenix-Inverter-VE.Direct-250VA-1200VA-EN.pdf",
+  "notes": "Pure battery inverter, no PV, no charger. 375VA / 300W cont. at 25°C (260W at 40°C). Peak 700W. Outlet variant (Schuko/IEC) not stated."
+ },
+ {
+  "name": "Inversor Cargador Gospower 4000W 24V MPPT PV500V Doble Salida IP54 | GPEO-04KL1 PRO-1",
+  "category": "INVERTER",
+  "model": "GPEO-04KL1 PRO-1",
+  "brand": "Gospower",
+  "modelEvidence": "Product name GPEO-04KL1 PRO-1; Gospower datasheet GPEO-04KL1 PRO-1/06KL1 PRO-1 linked from page",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 4000,
+   "acPeakPowerW": 8000,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": 500,
+   "mppts": [
+    {
+     "vMinV": 85,
+     "vMaxV": 450,
+     "maxInputCurrentA": 15,
+     "maxShortCircuitCurrentA": 18,
+     "maxStrings": 1
+    }
+   ],
+   "maxPvPowerW": 6000,
+   "efficiency": 0.95,
+   "efficiencyType": "peak",
+   "batteryVoltageV": 24,
+   "maxChargeCurrentA": 120,
+   "maxChargeCurrentScope": "battery max charge current (datasheet 120A/160A charge/discharge)",
+   "rcdType": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://ecosolarperu.com/wp-content/uploads/2026/11/ficha-tecnica-inversor-gospower-gpeo-04kl1-06kl1-pro-1.pdf",
+  "notes": "Input maxChargeCurrentA=15 was PV current. No parallel for 4K. Surge 8000VA 5s. Dual AC output."
+ },
+ {
+  "name": "Inversor Gospower 12V 1800W / MPPT 20A / IP21 (GPEO-1K8L1-M)",
+  "category": "INVERTER",
+  "model": "GPEO-1K8L1-M",
+  "brand": "Gospower",
+  "modelEvidence": "Product name and supplier description 'Gospower GPEO-1K8L1-M ... inversor fuera de la red 1,8kW 20A MPPT'",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 1800,
+   "acPeakPowerW": null,
+   "phases": 1,
+   "acVoltageV": null,
+   "maxDcVoltageV": null,
+   "mppts": null,
+   "maxPvPowerW": null,
+   "efficiency": null,
+   "efficiencyType": null,
+   "batteryVoltageV": 12,
+   "maxChargeCurrentA": 20,
+   "maxChargeCurrentScope": "solar MPPT charge current only (supplier)",
+   "rcdType": null
+  },
+  "source": "supplier",
+  "datasheetUrl": null,
+  "notes": "No manufacturer datasheet found. PV voltage/current limits, efficiency, peak unknown — do not use for PV string sizing. Supplier describes it as off-grid (input type=HYBRID was wrong). IP21, supports SLA battery."
+ },
+ {
+  "name": "Inversor Gospower 48V 12000W / 210A MPPT PV500V – IP54",
+  "category": "INVERTER",
+  "model": "GPEO-12KL1",
+  "brand": "Gospower",
+  "modelEvidence": "Supplier short description 'Gospower GPEO-12KL1', MPPT 85-450V, 210A; matches Gospower datasheet GPEO-08KL1-4V1/12KL1",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 12000,
+   "acPeakPowerW": 24000,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": 500,
+   "mppts": [
+    {
+     "vMinV": 85,
+     "vMaxV": 450,
+     "maxInputCurrentA": 27,
+     "maxShortCircuitCurrentA": 32,
+     "maxStrings": 2
+    },
+    {
+     "vMinV": 85,
+     "vMaxV": 450,
+     "maxInputCurrentA": 27,
+     "maxShortCircuitCurrentA": 32,
+     "maxStrings": 2
+    }
+   ],
+   "maxPvPowerW": 16000,
+   "efficiency": 0.98,
+   "efficiencyType": "peak",
+   "batteryVoltageV": 48,
+   "maxChargeCurrentA": 210,
+   "maxChargeCurrentScope": "battery max charge current (datasheet 210A/230A)",
+   "rcdType": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://ecosolarperu.com/wp-content/uploads/2026/11/ficha-tecnica-inversor-gospower-gpeo-08kl1-4v1-12kl1.pdf",
+  "notes": "PV rows (16000W, 500V, 85-450V, 2 MPPT x 2 strings, 27/27A, Isc 32A) are shared across the 08KL1-4V1/12KL1 columns in the datasheet. Surge 24000VA 5s. Parallel 6 (1-ph)/12 (3-ph). Supplier title says 'híbrido' in URL but product is off-grid series."
+ },
+ {
+  "name": "CONTROLADOR MPPT 12/24/48V 100A EPEVER | TRACER -10420AN",
+  "category": "CHARGE_CONTROLLER",
+  "model": "Tracer10420AN",
+  "brand": "EPEVER",
+  "modelEvidence": "Product name 'TRACER-10420AN'; EPEVER Tracer-AN 50-100A manual V3.4 spec table",
+  "candidates": [],
+  "specs": {
+   "type": "MPPT",
+   "batteryVoltagesV": [
+    12,
+    24,
+    36,
+    48
+   ],
+   "maxOutputCurrentA": 100,
+   "maxPvVoltageV": 200,
+   "maxPvShortCircuitCurrentA": 100,
+   "efficiency": 0.985
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://www.epever.com/wp-content/uploads/2021/05/Tracer-AN50-100A-Manual-EN-V3.4.pdf",
+  "notes": "Voc 200V at lowest temperature, 180V at 25°C (use 180V as STC limit if engine doesn't temp-correct). Isc: manual says PV array Isc must not exceed max PV input current = 100A. Efficiency = max conversion 98.5% (full load 97.6%). MPPT range (Vbat+2V)~144V."
+ },
+ {
+  "name": "CONTROLADOR MPPT 12/24/48V 80A EPEVER | TRACER -8420AN",
+  "category": "CHARGE_CONTROLLER",
+  "model": "Tracer8420AN",
+  "brand": "EPEVER",
+  "modelEvidence": "Product name 'TRACER-8420AN'; EPEVER manual V3.4",
+  "candidates": [],
+  "specs": {
+   "type": "MPPT",
+   "batteryVoltagesV": [
+    12,
+    24,
+    36,
+    48
+   ],
+   "maxOutputCurrentA": 80,
+   "maxPvVoltageV": 200,
+   "maxPvShortCircuitCurrentA": 80,
+   "efficiency": 0.985
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://www.epever.com/wp-content/uploads/2021/05/Tracer-AN50-100A-Manual-EN-V3.4.pdf",
+  "notes": "Supplier page typo '2000V' — manufacturer: 200V at lowest temp, 180V at 25°C. Isc limit = max PV input current 80A. Max conversion efficiency 98.5% (full load 97.5%)."
+ },
+ {
+  "name": "CONTROLADOR MPPT 12/24/48V 60A EPEVER | TRACER -6415AN",
+  "category": "CHARGE_CONTROLLER",
+  "model": "Tracer6415AN",
+  "brand": "EPEVER",
+  "modelEvidence": "Product name 'TRACER-6415AN'; EPEVER manual V3.4",
+  "candidates": [],
+  "specs": {
+   "type": "MPPT",
+   "batteryVoltagesV": [
+    12,
+    24,
+    36,
+    48
+   ],
+   "maxOutputCurrentA": 60,
+   "maxPvVoltageV": 150,
+   "maxPvShortCircuitCurrentA": 60,
+   "efficiency": 0.986
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://www.epever.com/wp-content/uploads/2021/05/Tracer-AN50-100A-Manual-EN-V3.4.pdf",
+  "notes": "150V at lowest temp, 138V at 25°C. Isc limit = max PV input current 60A. Max conversion 98.6% (full load 98.0%). MPPT (Vbat+2V)~108V."
+ },
+ {
+  "name": "CONTROLADOR MPPT 12/24V 40A EPEVER | XTRA- 4210N",
+  "category": "CHARGE_CONTROLLER",
+  "model": "XTRA4210N G3",
+  "brand": "EPEVER",
+  "modelEvidence": "Product name 'XTRA-4210N'; supplier spec table lists XTRA4210N G3/G3 BLE; EPEVER XTRA-N G3 manual",
+  "candidates": [
+   "XTRA4210N G3",
+   "XTRA4210N G3 BLE",
+   "XTRA4210N (older non-G3)"
+  ],
+  "specs": {
+   "type": "MPPT",
+   "batteryVoltagesV": [
+    12,
+    24
+   ],
+   "maxOutputCurrentA": 40,
+   "maxPvVoltageV": 100,
+   "maxPvShortCircuitCurrentA": 40,
+   "efficiency": 0.986
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://epever.com/wp-content/uploads/2024/01/XTRA-N-G3-BLE-Manual-EN-V1.0.pdf",
+  "notes": "Voc 100V at min temp, 92V at 25°C. Isc must not exceed max PV input current 40A (manual). Max conversion efficiency 98.6%. G3 generation assumed from supplier table; key electrical limits identical for G3 and G3 BLE."
+ },
+ {
+  "name": "CONTROLADOR MPPT 12/24V 30A EPEVER | XTRA -3210N",
+  "category": "CHARGE_CONTROLLER",
+  "model": "XTRA3210N G3",
+  "brand": "EPEVER",
+  "modelEvidence": "Product name 'XTRA-3210N'; supplier table XTRA3210N G3/G3 BLE; EPEVER XTRA-N G3 manual",
+  "candidates": [
+   "XTRA3210N G3",
+   "XTRA3210N G3 BLE",
+   "XTRA3210N (older non-G3)"
+  ],
+  "specs": {
+   "type": "MPPT",
+   "batteryVoltagesV": [
+    12,
+    24
+   ],
+   "maxOutputCurrentA": 30,
+   "maxPvVoltageV": 100,
+   "maxPvShortCircuitCurrentA": 30,
+   "efficiency": 0.986
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://epever.com/wp-content/uploads/2024/01/XTRA-N-G3-BLE-Manual-EN-V1.0.pdf",
+  "notes": "Voc 100V at min temp, 92V at 25°C. Isc limit 30A. Max conversion 98.6%."
+ },
+ {
+  "name": "Inversor Growatt SPF 48V 12KW MPPT 120A HVM",
+  "category": "INVERTER",
+  "model": "SPF 12000T HVM",
+  "brand": "Growatt",
+  "modelEvidence": "Supplier text 'SPF 12KT HVM – 48V'",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 12000,
+   "acPeakPowerW": null,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": null,
+   "mppts": null,
+   "maxPvPowerW": null,
+   "efficiency": null,
+   "efficiencyType": null,
+   "batteryVoltageV": 48,
+   "maxChargeCurrentA": 120,
+   "maxChargeCurrentScope": "max PV charge current (supplier)",
+   "rcdType": null
+  },
+  "source": "supplier",
+  "datasheetUrl": null,
+  "notes": "Manufacturer datasheet (Growatt SPF 4000T-12000T HVM) could not be downloaded. Supplier gives MPPT 60~145VDC but max PV Voc 450VDC — internally inconsistent, so PV limits left null. Do not size PV strings until verified."
+ },
+ {
+  "name": "Inversor Growatt SPF 48V 8KW MPPT 120A HVM",
+  "category": "INVERTER",
+  "model": "SPF 8000T HVM",
+  "brand": "Growatt",
+  "modelEvidence": "Supplier text 'Growatt SPF 8000T HVM' / 'SPF 8KT HVM – 48V'",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 8000,
+   "acPeakPowerW": null,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": null,
+   "mppts": null,
+   "maxPvPowerW": null,
+   "efficiency": null,
+   "efficiencyType": null,
+   "batteryVoltageV": 48,
+   "maxChargeCurrentA": 120,
+   "maxChargeCurrentScope": "max PV charge current (supplier)",
+   "rcdType": null
+  },
+  "source": "supplier",
+  "datasheetUrl": null,
+  "notes": "Same issue as SPF 12000T HVM: supplier MPPT 60~145V vs Voc 450V inconsistent; PV limits null. Low-frequency transformer model."
+ },
+ {
+  "name": "Inversor Growatt 48V 3000W MPPT 50A",
+  "category": "INVERTER",
+  "model": null,
+  "brand": "Growatt",
+  "modelEvidence": "Supplier text says 'SPF3000TL HVM – 48V' but lists battery 24VDC, MPPT 30-80V, Voc 102V, 50A — these match SPF 3000TL HVM-24 in Growatt datasheet, while title says 48V (SPF 3000TL HVM-48 has 30A, 60-115V, 145V).",
+  "candidates": [
+   "SPF 3000TL HVM-24",
+   "SPF 3000TL HVM-48"
+  ],
+  "specs": null,
+  "source": null,
+  "datasheetUrl": "https://cdn.shopify.com/s/files/1/0558/1383/2756/files/SPF_2000-5000TL_HVM_Datasheet.pdf",
+  "notes": "Ambiguous 24V vs 48V. If HVM-24: 3000W, surge 6000VA, 93% peak, PV 1500W, MPPT 30-80V, Voc 102V, solar 50A, AC 30A. If HVM-48: 3000W, PV 1800W, MPPT 60-115V, Voc 145V, solar 30A, AC 15A. Confirm with supplier."
+ },
+ {
+  "name": "Inversor Cargador Growatt SPF 3500 ES 48V MPPT 80A",
+  "category": "INVERTER",
+  "model": "SPF 3500 ES",
+  "brand": "Growatt",
+  "modelEvidence": "Product name 'Growatt SPF 3500 ES 48V'; Growatt SPF 3500/5000 ES user manual spec tables",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 3500,
+   "acPeakPowerW": 7000,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": 450,
+   "mppts": [
+    {
+     "vMinV": 120,
+     "vMaxV": 430,
+     "maxInputCurrentA": 18,
+     "maxShortCircuitCurrentA": null,
+     "maxStrings": null
+    }
+   ],
+   "maxPvPowerW": 4500,
+   "efficiency": 0.93,
+   "efficiencyType": "peak",
+   "batteryVoltageV": 48,
+   "maxChargeCurrentA": 80,
+   "maxChargeCurrentScope": "max charge current AC+solar combined (PV max 80A, AC max 60A)",
+   "rcdType": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://www.offgridtec.com/media/product_attachements/Growatt_SPF3500-5000_Handbuch.pdf",
+  "notes": "Source is Growatt's own user manual (German edition) hosted by distributor offgridtec. Surge = 2x rated for 5s. Max PV input current 18A (Isc not stated). Start-up 150V±10V. Single PV input (tracker count not explicitly tabulated). 50Hz output."
+ },
+ {
+  "name": "Inversor Growatt 5000W 48V MPPT 80A",
+  "category": "INVERTER",
+  "model": "SPF 5000TL HVM-P",
+  "brand": "Growatt",
+  "modelEvidence": "Supplier text 'SPF 5000TL HVM-P-48v'; Growatt SPF 2000-5000TL HVM datasheet",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 5000,
+   "acPeakPowerW": 10000,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": 145,
+   "mppts": [
+    {
+     "vMinV": 60,
+     "vMaxV": 115,
+     "maxInputCurrentA": null,
+     "maxShortCircuitCurrentA": null,
+     "maxStrings": 1
+    }
+   ],
+   "maxPvPowerW": 4500,
+   "efficiency": 0.93,
+   "efficiencyType": "peak",
+   "batteryVoltageV": 48,
+   "maxChargeCurrentA": 80,
+   "maxChargeCurrentScope": "solar charge current only (AC charger 60A; combined not stated)",
+   "rcdType": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://cdn.shopify.com/s/files/1/0558/1383/2756/files/SPF_2000-5000TL_HVM_Datasheet.pdf",
+  "notes": "Low-voltage PV input: MPPT 60-115V, Voc 145V (merged datasheet cells, consistent with supplier page). 1 MPPT/1 string. Max PV input current not stated. Parallel up to 6 (HVM-P). IP20."
+ },
+ {
+  "name": "Inversor Cargador Growatt SPF 5000 ES 48V MPPT 100A",
+  "category": "INVERTER",
+  "model": "SPF 5000 ES",
+  "brand": "Growatt",
+  "modelEvidence": "Product name 'Growatt SPF 5000 ES 48V'; Growatt SPF 3500/5000 ES user manual",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 5000,
+   "acPeakPowerW": 10000,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": 450,
+   "mppts": [
+    {
+     "vMinV": 120,
+     "vMaxV": 430,
+     "maxInputCurrentA": 18,
+     "maxShortCircuitCurrentA": null,
+     "maxStrings": null
+    }
+   ],
+   "maxPvPowerW": 6000,
+   "efficiency": 0.93,
+   "efficiencyType": "peak",
+   "batteryVoltageV": 48,
+   "maxChargeCurrentA": 100,
+   "maxChargeCurrentScope": "max charge current AC+solar combined (PV max 100A, AC max 80A)",
+   "rcdType": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://www.offgridtec.com/media/product_attachements/Growatt_SPF3500-5000_Handbuch.pdf",
+  "notes": "Growatt user manual (German) hosted by distributor. Max PV input current 18A, Isc not stated. Surge 2x rated 5s. Parallel up to 6 (supplier)."
+ },
+ {
+  "name": "Inversor cargador Dual Growatt 3000W 24V MPPT 50A",
+  "category": "INVERTER",
+  "model": null,
+  "brand": "Growatt",
+  "modelEvidence": "Supplier page gives no model code: 3000W (6000VA peak), 24V, MPPT 50A, AC charger 30A — specs coincide with SPF 3000TL HVM-24 in Growatt datasheet, but not confirmed.",
+  "candidates": [
+   "SPF 3000TL HVM-24"
+  ],
+  "specs": null,
+  "source": null,
+  "datasheetUrl": "https://cdn.shopify.com/s/files/1/0558/1383/2756/files/SPF_2000-5000TL_HVM_Datasheet.pdf",
+  "notes": "If confirmed SPF 3000TL HVM-24: PV 1500W, MPPT 30-80V, Voc 102V, solar 50A, AC 30A, 93% peak. Out of stock on supplier site."
+ },
+ {
+  "name": "Inversor Cargador Gospower 6000W 48V MPPT PV500V Doble Salida Paralelo IP54 | GPEO-06KL1 PRO-1",
+  "category": "INVERTER",
+  "model": "GPEO-06KL1 PRO-1",
+  "brand": "Gospower",
+  "modelEvidence": "Product name GPEO-06KL1 PRO-1; Gospower datasheet GPEO-04KL1 PRO-1/06KL1 PRO-1",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 6000,
+   "acPeakPowerW": 12000,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": 500,
+   "mppts": [
+    {
+     "vMinV": 85,
+     "vMaxV": 450,
+     "maxInputCurrentA": 27,
+     "maxShortCircuitCurrentA": 32,
+     "maxStrings": 2
+    }
+   ],
+   "maxPvPowerW": 8000,
+   "efficiency": 0.98,
+   "efficiencyType": "peak",
+   "batteryVoltageV": 48,
+   "maxChargeCurrentA": 120,
+   "maxChargeCurrentScope": "battery max charge current (datasheet 120A/130A)",
+   "rcdType": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://ecosolarperu.com/wp-content/uploads/2026/11/ficha-tecnica-inversor-gospower-gpeo-04kl1-06kl1-pro-1.pdf",
+  "notes": "Single-phase unit; parallel 12 (1-ph or 3-ph) — input phases=3 was wrong; input maxChargeCurrentA=27 was PV current. Surge 12000VA 5s."
+ }
+]

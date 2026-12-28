@@ -1,0 +1,18 @@
+{
+  "name": "EcoSolar Studio — Dimensionamiento y Cotización FV",
+  "short_name": "EcoSolar",
+  "description": "Sistema de dimensionamiento fotovoltaico, visitas de campo offline, cotización inteligente y plano eléctrico unifilar para Perú.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0F172A",
+  "theme_color": "#0F172A",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

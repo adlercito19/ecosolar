@@ -1,0 +1,13 @@
+node_modules/
+apps/web/node_modules/
+.next/
+apps/web/.next/
+.vercel/
+coverage/
+dist/
+*.tsbuildinfo
+.env*
+!.env.example
+
+# Precios reales de proveedores: no van al repositorio
+importaciones/

@@ -1,0 +1,669 @@
+[
+ {
+  "name": "Inversor Onda Pura 1000W 12V PHOENIX SOLAR ENERGY",
+  "category": "INVERTER",
+  "model": null,
+  "brand": "Phoenix Solar Energy",
+  "modelEvidence": "Product photo on supplier page shows label 'PHOENIX SOLAR ENERGY 1000W POWER INVERTER DC 12V TO 230AC'; no model code.",
+  "candidates": [],
+  "specs": null,
+  "source": null,
+  "datasheetUrl": null,
+  "notes": "No technical table/datasheet on supplier page (description empty) and no manufacturer datasheet found (generic import brand). Specs left null. Label: 12VDC in, 230VAC out, pure sine per title."
+ },
+ {
+  "name": "Inversor Cargador 3500W 24V Suntaic Micros",
+  "category": "INVERTER",
+  "model": "Suntaic Micros 3500W 24V",
+  "brand": "Suntaic",
+  "modelEvidence": "Supplier page title/description 'Inversor Cargador 3500W 24V Suntaic Micros'; no exact manufacturer part number.",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 3500,
+   "acPeakPowerW": null,
+   "phases": 1,
+   "acVoltageV": null,
+   "maxDcVoltageV": 500,
+   "mppts": [
+    {
+     "vMinV": null,
+     "vMaxV": null,
+     "maxInputCurrentA": null,
+     "maxShortCircuitCurrentA": null,
+     "maxStrings": null
+    }
+   ],
+   "maxPvPowerW": null,
+   "efficiency": null,
+   "batteryVoltageV": 24,
+   "maxChargeCurrentA": 100,
+   "maxChargeCurrentNote": "'MPPT de 100A' per supplier text = solar (PV) charge current; AC charger current not given",
+   "rcdType": null
+  },
+  "source": "supplier",
+  "datasheetUrl": "https://ecosolarperu.com/producto/inversor-cargador-3500w-24v-suntaic-micros/",
+  "notes": "Supplier table: 3500W, pure sine, 24Vdc, 1 MPPT, max PV input 500Vdc. Supplier explicitly says single-phase only, no parallel -> input 'phases=3' is WRONG, set 1. MPPT range, PV current, AC voltage not published; no manufacturer datasheet found."
+ },
+ {
+  "name": "Inversor Onda Pura 300W 12V SOLTRONIX",
+  "category": "INVERTER",
+  "model": "PE-BLUE300-12V",
+  "brand": "Soltronix",
+  "modelEvidence": "Supplier description: 'Número de Modelo: PE-BLUE300-12V'.",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 300,
+   "acPeakPowerW": 600,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": null,
+   "mppts": [],
+   "maxPvPowerW": null,
+   "efficiency": 0.85,
+   "efficiencyType": "stated 'Eficiencia: 85%'",
+   "batteryVoltageV": 12,
+   "maxChargeCurrentA": null,
+   "rcdType": null
+  },
+  "source": "supplier",
+  "datasheetUrl": "https://ecosolarperu.com/producto/inversor-onda-pura-300w-12v-soltronix/",
+  "notes": "Supplier list: 12VDC in (10-15V), 220/230VAC out, 300W, surge 600W, 85%. Supplier text is internally contradictory (title says pure sine, same list says 'Forma de onda: Onda modificada/cuadrada'). acVoltageV set 230 (220/230 stated)."
+ },
+ {
+  "name": "Inversor de corriente Soltronix 12V 600W Onda Pura",
+  "category": "INVERTER",
+  "model": "KS600P-12",
+  "brand": "Soltronix",
+  "modelEvidence": "Supplier spec block headed 'Inversor KS600P-12 (12VDC)'.",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 600,
+   "acPeakPowerW": 1200,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": null,
+   "mppts": [],
+   "maxPvPowerW": null,
+   "efficiency": 0.89,
+   "efficiencyType": "typical ('Eficiencia típica: 89%')",
+   "batteryVoltageV": 12,
+   "maxChargeCurrentA": null,
+   "rcdType": null
+  },
+  "source": "supplier",
+  "datasheetUrl": "https://ecosolarperu.com/producto/inversor-onda-pura-600w-12-24v-soltronix/",
+  "notes": "Supplier table: 600W rated, 1200W surge, 220/230/240VAC selectable(factory), THD<3%, input 10.5-15.0VDC, LVD 10.2V, fuse 35A. URL slug suggests a 24V version also exists; this entry is the 12V model."
+ },
+ {
+  "name": "CONTROLADOR LD SOLAR PWM 12/24V 50A C/USB",
+  "category": "CHARGE_CONTROLLER",
+  "model": "OD2450S",
+  "brand": "LDSOLAR",
+  "modelEvidence": "Supplier description header 'Ldsolar OD2450S' (Ocean Dream series).",
+  "candidates": [],
+  "specs": {
+   "type": "PWM",
+   "batteryVoltagesV": [
+    12,
+    24
+   ],
+   "maxOutputCurrentA": 50,
+   "maxPvVoltageV": 55,
+   "maxPvShortCircuitCurrentA": null,
+   "efficiency": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://cdn.qukasoft.com/f/495146/bzR6WWFta24rcTQ4TmkwZ0g0TnI/p/betatek-ocean-dream-20a-12-24-volt-sarj-cihazi-66519ab3651c4.pdf",
+  "notes": "LDSOLAR Ocean Dream datasheet (LDSOLAR-branded, hosted by a Turkish distributor): OD2450S 12V/24V DC auto, PV max input 55V, max charge/discharge 50A, charge circuit drop <=0.25V. Efficiency not stated. Datasheet lists OD24xx at 55V (OD48xx at 100V)."
+ },
+ {
+  "name": "Controlador LD Solar MPPT 100V 20A | TD2210TU",
+  "category": "CHARGE_CONTROLLER",
+  "model": "TD2210TU",
+  "brand": "LDSOLAR",
+  "modelEvidence": "Model code in supplier title; matches LDSOLAR 'Tracer Dream 100V TU series' datasheet column TD2210TU.",
+  "candidates": [],
+  "specs": {
+   "type": "MPPT",
+   "batteryVoltagesV": [
+    12,
+    24
+   ],
+   "maxOutputCurrentA": 20,
+   "maxPvVoltageV": 100,
+   "maxPvShortCircuitCurrentA": null,
+   "efficiency": 0.985,
+   "maxPvVoltageAt25CV": 95,
+   "mppVoltageRange": "(Vbat+1V)~75V",
+   "maxPvInputPowerW": {
+    "12": 260,
+    "24": 520
+   }
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://cdn.qukasoft.com/f/495146/bzR6WWFta24rcTQ4TmkwZ0g0TnI/p/hegel-30a-12-24-volt-mppt-sarj-cihazi-6650327a0732a.pdf",
+  "notes": "Datasheet: 12/24V auto, 8-32V, max PV Voc 100V at min working temp / 95V at 25C, MPP range (Vbat+1V)~75V, 20A. Efficiency 0.985 = 'maximum transfer efficiency of circuit up to 98.5%'. PV Isc limit not stated."
+ },
+ {
+  "name": "Controlador de Carga MPPT 75V 40A LD Solar | TD2407",
+  "category": "CHARGE_CONTROLLER",
+  "model": "TD2407",
+  "brand": "LDSOLAR",
+  "modelEvidence": "Model code in supplier title and supplier short spec 'Nombre del producto: TD2407'.",
+  "candidates": [],
+  "specs": {
+   "type": "MPPT",
+   "batteryVoltagesV": [
+    12,
+    24
+   ],
+   "maxOutputCurrentA": 40,
+   "maxPvVoltageV": 75,
+   "maxPvShortCircuitCurrentA": null,
+   "efficiency": null
+  },
+  "source": "supplier",
+  "datasheetUrl": "https://ecosolarperu.com/producto/controlador-ld-solar-mppt-75v-40a/",
+  "notes": "No manufacturer datasheet for TD2407 found (LDSOLAR TD 75V tables seen list TD2107/TD2207/TD2307 only; supplier table shows TD2410 40A at 100V). 75V comes from supplier title/heading and LDSOLAR naming (xx07 = 75V); supplier short spec is generic ('60V/75V/100V'). Treat 75V as nominal; LDSOLAR rates its 75V models 75V at min temp / 70V at 25C. Efficiency not confirmed for this model."
+ },
+ {
+  "name": "Inversor Cargador 8000W 48V MPPT 100A (PV35-8048 PRO)",
+  "category": "INVERTER",
+  "model": "PV35 PRO-8K (PV35-8048 PRO)",
+  "brand": "MUST",
+  "modelEvidence": "Supplier title code 'PV35-8048 PRO' and description 'Inversor Cargador PV3500 PRO'; MUST PV3500 PRO series datasheet has 8K/48VDC column.",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 8000,
+   "acPeakPowerW": 24000,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": null,
+   "mppts": [
+    {
+     "vMinV": null,
+     "vMaxV": null,
+     "maxInputCurrentA": 100,
+     "maxShortCircuitCurrentA": null,
+     "maxStrings": null
+    }
+   ],
+   "maxPvPowerW": 5000,
+   "efficiency": null,
+   "batteryVoltageV": 48,
+   "maxChargeCurrentA": null,
+   "rcdType": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://cdn.enfsolar.com/z/pp/o99jds80z9xt/15-PV3500-PRO.pdf",
+  "notes": "CONFLICT on PV voltage, left null: MUST PV3500 PRO datasheet (8K col): MPPT range 64~145VDC, max PV array open-circuit 145VDC, max PV charge current 100A (200A optional), max PV power 5000W (10000W w/200A option), AC max charge current 100A, inverter eff >88% (minimum), MPPT eff >98%, output 220/230/240VAC, surge 24000VA. Supplier page instead says MPPT 60-235VDC, max 250VDC, max charge current 200A -> possibly a newer hardware revision. Verify nameplate before sizing strings; 145V is the safe limit if unknown. acVoltageV 230 = datasheet nominal (selectable 220/230/240)."
+ },
+ {
+  "name": "Controlador de Carga MPPT LD Solar 75V 15A | TD2107",
+  "category": "CHARGE_CONTROLLER",
+  "model": "TD2107",
+  "brand": "LDSOLAR",
+  "modelEvidence": "Model code in supplier title; column TD2107 in TD 75V tables (supplier table and Tracer Dream TD2107/2207/2307 user manual).",
+  "candidates": [],
+  "specs": {
+   "type": "MPPT",
+   "batteryVoltagesV": [
+    12,
+    24
+   ],
+   "maxOutputCurrentA": 15,
+   "maxPvVoltageV": 75,
+   "maxPvShortCircuitCurrentA": 15,
+   "efficiency": 0.98,
+   "maxPvVoltageAt25CV": 70,
+   "maxPvInputPowerW": {
+    "12": 200,
+    "24": 400
+   }
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://cdn.qukasoft.com/f/495146/bzR6WWFta24rcTQ4TmkwZ0g0TnI/p/hegel-30a-12-24-volt-mppt-sarj-cihazi-664fb141aea02.pdf",
+  "notes": "Manual (Tracer Dream TD2107/TD2207/TD2307, v201705, distributor-hosted, no LDSOLAR logo): PV max input 75V, 15A, PV max power 200W/12V 400W/24V, 'maximum 98%' transfer efficiency; states 'short circuit [current] of solar panel less than rated current of controller' -> maxPvShortCircuitCurrentA = 15 (rated). Supplier table: 75V at min temp / 70V at 25C, MPP (Vbat+2V)~65V. Manual also contains a copy-paste line saying Voc must not exceed 100V - ignore, use 75V."
+ },
+ {
+  "name": "Controlador de carga PWM 40A 12/24V LD Solar | SD2440S",
+  "category": "CHARGE_CONTROLLER",
+  "model": "SD2440S",
+  "brand": "LDSOLAR",
+  "modelEvidence": "Model code in supplier title; supplier text 'Sky Dream (SD)' series.",
+  "candidates": [],
+  "specs": {
+   "type": "PWM",
+   "batteryVoltagesV": [
+    12,
+    24
+   ],
+   "maxOutputCurrentA": 40,
+   "maxPvVoltageV": null,
+   "maxPvShortCircuitCurrentA": null,
+   "efficiency": null
+  },
+  "source": "supplier",
+  "datasheetUrl": "https://ecosolarperu.com/producto/controlador-ld-solar-pwm-de-40a-c-usb/",
+  "notes": "LDSOLAR Sky Dream (SD) PWM series per supplier page. Official ldsolar.com page/datasheet blocked (WAF captcha) during this task; no other copy of the SD datasheet found. maxPvVoltageV left null (sister Ocean Dream OD24xx datasheet states 55V for 12/24V models, but that is a different series - do not assume). 12/24V and current come from model code + supplier text ('sistemas de 12 o de 24V')."
+ },
+ {
+  "name": "Controlador de carga LD Solar MPPT 80A 200V | TD4820PRO",
+  "category": "CHARGE_CONTROLLER",
+  "model": "TD4820Pro",
+  "brand": "LDSOLAR",
+  "modelEvidence": "Model code in title; supplier technical table column 'TD4820Pro' (Tracer Dream 200V Pro series).",
+  "candidates": [],
+  "specs": {
+   "type": "MPPT",
+   "batteryVoltagesV": [
+    12,
+    24,
+    48
+   ],
+   "maxOutputCurrentA": 80,
+   "maxPvVoltageV": 200,
+   "maxPvShortCircuitCurrentA": null,
+   "efficiency": 0.98,
+   "maxPvVoltageAt25CV": 180,
+   "mppVoltageRange": "(Vbat+3V)~144V",
+   "ratedChargePowerW": {
+    "12": 1000,
+    "24": 2100,
+    "48": 4200
+   }
+  },
+  "source": "supplier",
+  "datasheetUrl": "https://ecosolarperu.com/producto/controlador-ld-solar-mppt-de-200v-80a-bluetooh/",
+  "notes": "Supplier-transcribed LDSOLAR table: 12/24/48V auto (not auto with lithium), battery 8-68V, PV Voc 200V at min ambient / 180V at 25C, MPP (Vbat+3V)~144V, 80A, max conversion efficiency 0.98, MPPT tracking >=99.5%. Manufacturer PDF not reachable (ldsolar.com blocked)."
+ },
+ {
+  "name": "Controlador MPPT LD Solar 150V 60A | TD4615TU",
+  "category": "CHARGE_CONTROLLER",
+  "model": "TD4615TU",
+  "brand": "LDSOLAR",
+  "modelEvidence": "Model code in title; supplier technical table column 'TD4615TU' (Tracer Dream 150V TU).",
+  "candidates": [],
+  "specs": {
+   "type": "MPPT",
+   "batteryVoltagesV": [
+    12,
+    24,
+    48
+   ],
+   "maxOutputCurrentA": 60,
+   "maxPvVoltageV": 150,
+   "maxPvShortCircuitCurrentA": null,
+   "efficiency": 0.98,
+   "maxPvVoltageAt25CV": 138,
+   "mppVoltageRange": "(Vbat+2V)~108V",
+   "maxPvInputPowerW": {
+    "12": 800,
+    "24": 1600,
+    "48": 3200
+   }
+  },
+  "source": "supplier",
+  "datasheetUrl": "https://ecosolarperu.com/producto/controlador-ld-solar-mppt-de-150v-60a-bluetooh/",
+  "notes": "Supplier-transcribed LDSOLAR table: 12/24/48V auto, 8-68V, PV Voc 150V at min ambient / 138V at 25C, MPP (Vbat+2V)~108V, 60A, max PV power 800/1600/3200W, max conversion eff 98%. A web snippet (not opened) of another manual gives different PV power figures; 150V limit consistent."
+ },
+ {
+  "name": "Controlador de carga MPPT 40A LD Solar 120V | TD2412TU",
+  "category": "CHARGE_CONTROLLER",
+  "model": "TD2412TU",
+  "brand": "LDSOLAR",
+  "modelEvidence": "Model code in title; supplier table column TD2412TU (Tracer Dream 120V TU).",
+  "candidates": [],
+  "specs": {
+   "type": "MPPT",
+   "batteryVoltagesV": [
+    12,
+    24
+   ],
+   "maxOutputCurrentA": 40,
+   "maxPvVoltageV": null,
+   "maxPvShortCircuitCurrentA": null,
+   "efficiency": 0.98,
+   "maxChargePowerW": {
+    "12": 780,
+    "24": 1560
+   }
+  },
+  "source": "supplier",
+  "datasheetUrl": "https://ecosolarperu.com/producto/controlador-ld-solar-mppt-de-100v-40a/",
+  "notes": "maxPvVoltageV left NULL: supplier page is contradictory (title/short desc/highlights say 120V max solar input, description says 'Entrada solar de 100 V máx.', and the table's Voc row is garbled '(Vbat+2V)~75V'). Use <=100V until nameplate/official datasheet confirms 120V. 12/24V auto, battery 8-32V, 40A, rated charge power 520W/12V 1040W/24V, 'Eficiencia hasta el 98%'."
+ },
+ {
+  "name": "Controlador de Carga LD Solar MPPT 100V 30A | TD2310TU",
+  "category": "CHARGE_CONTROLLER",
+  "model": "TD2310TU",
+  "brand": "LDSOLAR",
+  "modelEvidence": "Model code in title; column TD2310TU in LDSOLAR Tracer Dream 100V TU datasheet.",
+  "candidates": [],
+  "specs": {
+   "type": "MPPT",
+   "batteryVoltagesV": [
+    12,
+    24
+   ],
+   "maxOutputCurrentA": 30,
+   "maxPvVoltageV": 100,
+   "maxPvShortCircuitCurrentA": null,
+   "efficiency": 0.985,
+   "maxPvVoltageAt25CV": 95,
+   "mppVoltageRange": "(Vbat+1V)~75V",
+   "maxPvInputPowerW": {
+    "12": 390,
+    "24": 780
+   }
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://cdn.qukasoft.com/f/495146/bzR6WWFta24rcTQ4TmkwZ0g0TnI/p/hegel-30a-12-24-volt-mppt-sarj-cihazi-6650327a0732a.pdf",
+  "notes": "Datasheet: 12/24V auto, 8-32V, Voc 100V at min working temp / 95V at 25C, MPP (Vbat+1V)~75V, 30A, efficiency up to 98.5% (circuit transfer). PV Isc limit not stated."
+ },
+ {
+  "name": "Controlador de carga MPPT 30A 75V LD Solar | TD2307",
+  "category": "CHARGE_CONTROLLER",
+  "model": "TD2307",
+  "brand": "LDSOLAR",
+  "modelEvidence": "Model code in title and supplier short spec 'Nombre del producto: TD2307'; column TD2307 in Tracer Dream TD2107/2207/2307 manual.",
+  "candidates": [],
+  "specs": {
+   "type": "MPPT",
+   "batteryVoltagesV": [
+    12,
+    24
+   ],
+   "maxOutputCurrentA": 30,
+   "maxPvVoltageV": 75,
+   "maxPvShortCircuitCurrentA": 30,
+   "efficiency": 0.98,
+   "maxPvInputPowerW": {
+    "12": 390,
+    "24": 780
+   }
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://cdn.qukasoft.com/f/495146/bzR6WWFta24rcTQ4TmkwZ0g0TnI/p/hegel-30a-12-24-volt-mppt-sarj-cihazi-664fb141aea02.pdf",
+  "notes": "Manual (v201705, distributor-hosted, unbranded): 12/24V, PV max input 75V, 30A, PV max power 390W/12V 780W/24V, max 98% efficiency; PV Isc must be less than controller rated current -> 30A. Supplier short spec also 75V/30A. (Supplier's 75V-series table lists TD2310 not TD2307.)"
+ },
+ {
+  "name": "Controlador de Carga MPPT 20A LD Solar 75V | TD2207",
+  "category": "CHARGE_CONTROLLER",
+  "model": "TD2207",
+  "brand": "LDSOLAR",
+  "modelEvidence": "Model code in title and supplier short spec; column TD2207 in supplier TD 75V table and TD2107/2207/2307 manual.",
+  "candidates": [],
+  "specs": {
+   "type": "MPPT",
+   "batteryVoltagesV": [
+    12,
+    24
+   ],
+   "maxOutputCurrentA": 20,
+   "maxPvVoltageV": 75,
+   "maxPvShortCircuitCurrentA": 20,
+   "efficiency": 0.98,
+   "maxPvVoltageAt25CV": 70,
+   "maxPvInputPowerW": {
+    "12": 260,
+    "24": 520
+   }
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://cdn.qukasoft.com/f/495146/bzR6WWFta24rcTQ4TmkwZ0g0TnI/p/hegel-30a-12-24-volt-mppt-sarj-cihazi-664fb141aea02.pdf",
+  "notes": "Manual: 12/24V, PV max 75V, 20A, PV max power 260W/12V 520W/24V, max 98%; PV Isc < rated current -> 20A. Supplier table: 75V min temp / 70V at 25C, MPP (Vbat+2V)~65V."
+ },
+ {
+  "name": "Controlador LD Solar PWM 60A 12/24V | SD2460S",
+  "category": "CHARGE_CONTROLLER",
+  "model": "SD2460S",
+  "brand": "LDSOLAR",
+  "modelEvidence": "Model code in title; supplier text 'Serie Sky Dream'.",
+  "candidates": [],
+  "specs": {
+   "type": "PWM",
+   "batteryVoltagesV": [
+    12,
+    24
+   ],
+   "maxOutputCurrentA": 60,
+   "maxPvVoltageV": null,
+   "maxPvShortCircuitCurrentA": null,
+   "efficiency": null
+  },
+  "source": "supplier",
+  "datasheetUrl": "https://ecosolarperu.com/producto/controlador-ld-solar-pwm-12v-24v-60a-c-usb/",
+  "notes": "LDSOLAR Sky Dream (SD) PWM series per supplier page. Official ldsolar.com page/datasheet blocked (WAF captcha) during this task; no other copy of the SD datasheet found. maxPvVoltageV left null (sister Ocean Dream OD24xx datasheet states 55V for 12/24V models, but that is a different series - do not assume). 12/24V and current come from model code + supplier text ('sistemas de 12 o de 24V'). Web snippets (not verified) suggest SD x60 models may be listed at 100V / different voltage groups - verify."
+ },
+ {
+  "name": "Controlador de Carga LD Solar 30A 12/24V | SD2430S",
+  "category": "CHARGE_CONTROLLER",
+  "model": "SD2430S",
+  "brand": "LDSOLAR",
+  "modelEvidence": "Model code in title; supplier text 'controlador solar SD2430S PWM de Ldsolar'.",
+  "candidates": [],
+  "specs": {
+   "type": "PWM",
+   "batteryVoltagesV": [
+    12,
+    24
+   ],
+   "maxOutputCurrentA": 30,
+   "maxPvVoltageV": null,
+   "maxPvShortCircuitCurrentA": null,
+   "efficiency": null
+  },
+  "source": "supplier",
+  "datasheetUrl": "https://ecosolarperu.com/producto/controlador-ld-solar-pwm-12v-24v-30a-c-usb/",
+  "notes": "LDSOLAR Sky Dream (SD) PWM series per supplier page. Official ldsolar.com page/datasheet blocked (WAF captcha) during this task; no other copy of the SD datasheet found. maxPvVoltageV left null (sister Ocean Dream OD24xx datasheet states 55V for 12/24V models, but that is a different series - do not assume). 12/24V and current come from model code + supplier text ('sistemas de 12 o de 24V'). Type PWM confirmed by supplier text (input lacked type)."
+ },
+ {
+  "name": "Controlador de carga PWM LD Solar 20A 12/24V | SD2420C",
+  "category": "CHARGE_CONTROLLER",
+  "model": "SD2420C",
+  "brand": "LDSOLAR",
+  "modelEvidence": "Model code in title; supplier text 'Controlador LD solar SD2420C PWM'.",
+  "candidates": [],
+  "specs": {
+   "type": "PWM",
+   "batteryVoltagesV": [
+    12,
+    24
+   ],
+   "maxOutputCurrentA": 20,
+   "maxPvVoltageV": null,
+   "maxPvShortCircuitCurrentA": null,
+   "efficiency": null
+  },
+  "source": "supplier",
+  "datasheetUrl": "https://ecosolarperu.com/producto/controlador-ld-solar-pwm-12v-24v-20a-c-usb/",
+  "notes": "LDSOLAR Sky Dream (SD) PWM series per supplier page. Official ldsolar.com page/datasheet blocked (WAF captcha) during this task; no other copy of the SD datasheet found. maxPvVoltageV left null (sister Ocean Dream OD24xx datasheet states 55V for 12/24V models, but that is a different series - do not assume). 12/24V and current come from model code + supplier text ('sistemas de 12 o de 24V')."
+ },
+ {
+  "name": "Controlador de carga PWM 10A 12/24V LD Solar | SD2410C",
+  "category": "CHARGE_CONTROLLER",
+  "model": "SD2410C",
+  "brand": "LDSOLAR",
+  "modelEvidence": "Model code in title and supplier heading 'controlador de carga LD SOLAR SD2410C'.",
+  "candidates": [],
+  "specs": {
+   "type": "PWM",
+   "batteryVoltagesV": [
+    12,
+    24
+   ],
+   "maxOutputCurrentA": 10,
+   "maxPvVoltageV": null,
+   "maxPvShortCircuitCurrentA": null,
+   "efficiency": null
+  },
+  "source": "supplier",
+  "datasheetUrl": "https://ecosolarperu.com/producto/controlador-ld-solar-pwm-12v-24v-10a-c-usb/",
+  "notes": "LDSOLAR Sky Dream (SD) PWM series per supplier page. Official ldsolar.com page/datasheet blocked (WAF captcha) during this task; no other copy of the SD datasheet found. maxPvVoltageV left null (sister Ocean Dream OD24xx datasheet states 55V for 12/24V models, but that is a different series - do not assume). 12/24V and current come from model code + supplier text ('sistemas de 12 o de 24V')."
+ },
+ {
+  "name": "Inversor de corriente Onda Pura 12V 3000W Soltronix",
+  "category": "INVERTER",
+  "model": null,
+  "brand": "Soltronix",
+  "modelEvidence": "Only product name; likely KS3000 pure-sine family by analogy with KS600P/KS1000-12P, not confirmed.",
+  "candidates": [],
+  "specs": null,
+  "source": null,
+  "datasheetUrl": null,
+  "notes": "No technical table/datasheet on supplier page (description empty) and no manufacturer datasheet found (generic import brand). Specs left null."
+ },
+ {
+  "name": "Inversor de corriente Soltronix 12V 2000W Onda Pura",
+  "category": "INVERTER",
+  "model": null,
+  "brand": "Soltronix",
+  "modelEvidence": "Supplier product photo label reads 'SOLTRONIX 2000W INVERSOR DC-AC ... DC 24V TO AC 230V'.",
+  "candidates": [],
+  "specs": null,
+  "source": null,
+  "datasheetUrl": null,
+  "notes": "No technical table/datasheet on supplier page (description empty) and no manufacturer datasheet found (generic import brand). Specs left null. WARNING: photo label says DC 24V input while title says 12V (URL slug '12v-24v') - battery voltage ambiguous."
+ },
+ {
+  "name": "Inversor de corriente Onda Pura 1000W 12V Soltronix",
+  "category": "INVERTER",
+  "model": "KS1000-12P",
+  "brand": "Soltronix",
+  "modelEvidence": "Supplier spec block headed 'Inversor KS1000-12P (12VDC -> 220VAC)'.",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 1000,
+   "acPeakPowerW": 2000,
+   "phases": 1,
+   "acVoltageV": 220,
+   "maxDcVoltageV": null,
+   "mppts": [],
+   "maxPvPowerW": null,
+   "efficiency": 0.89,
+   "efficiencyType": "typical ('Eficiencia típica: 89%')",
+   "batteryVoltageV": 12,
+   "maxChargeCurrentA": null,
+   "rcdType": null
+  },
+  "source": "supplier",
+  "datasheetUrl": "https://ecosolarperu.com/producto/inversor-onda-pura-1000w-12v-24v-soltronix/",
+  "notes": "Supplier table: 1000W, surge 2000W, 220VAC 60Hz, THD<5%, input 10.5-15VDC, LVD 10.0V, fuses 35A x4. Marketing paragraph claims 'hasta 95%' efficiency - table value 89% used."
+ },
+ {
+  "name": "Inversor Onda Modificada 12V 3000W SOLTRONIX",
+  "category": "INVERTER",
+  "model": null,
+  "brand": "Soltronix",
+  "modelEvidence": "Only product name.",
+  "candidates": [],
+  "specs": null,
+  "source": null,
+  "datasheetUrl": null,
+  "notes": "No technical table/datasheet on supplier page (description empty) and no manufacturer datasheet found (generic import brand). Specs left null. Modified sine wave."
+ },
+ {
+  "name": "INVERSOR ONDA MODIFICADA 2000W 12v/24v SOLTRONIX",
+  "category": "INVERTER",
+  "model": null,
+  "brand": "Soltronix",
+  "modelEvidence": "Only product name; 12V or 24V variant ambiguous from title.",
+  "candidates": [],
+  "specs": null,
+  "source": null,
+  "datasheetUrl": null,
+  "notes": "No technical table/datasheet on supplier page (description empty) and no manufacturer datasheet found (generic import brand). Specs left null. Modified sine; title lists 12v/24v."
+ },
+ {
+  "name": "Inversor de corriente Onda Modificada 1000W 12V Soltronix",
+  "category": "INVERTER",
+  "model": "KS1000-12M",
+  "brand": "Soltronix",
+  "modelEvidence": "Supplier text 'Número de Modelo: KS1000M/12V' and supplier datasheet image with column KS1000-12M.",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 1000,
+   "acPeakPowerW": 2000,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": null,
+   "mppts": [],
+   "maxPvPowerW": null,
+   "efficiency": 0.85,
+   "efficiencyType": "peak ('Efficiency (Peak) 85%')",
+   "batteryVoltageV": 12,
+   "maxChargeCurrentA": null,
+   "rcdType": null
+  },
+  "source": "supplier",
+  "datasheetUrl": "https://ecosolarperu.com/producto/inversor-onda-modificada-1000w-12v-soltronix/",
+  "notes": "Supplier datasheet image: rated 1000W, peak 1000-1150W <10min, surge 2000W <2s (acPeakPowerW=surge), 220/230/240VAC, 60Hz, MODIFIED sine, DC current 100A, input 10.5-15VDC, LVD 10+-0.5V, fuse 35A x4."
+ },
+ {
+  "name": "Inversor Onda Modificada 12V 600W Soltronix",
+  "category": "INVERTER",
+  "model": null,
+  "brand": "Soltronix",
+  "modelEvidence": "Only product name.",
+  "candidates": [],
+  "specs": null,
+  "source": null,
+  "datasheetUrl": null,
+  "notes": "No technical table/datasheet on supplier page (description empty) and no manufacturer datasheet found (generic import brand). Specs left null. Modified sine."
+ },
+ {
+  "name": "INVERSOR ONDA MODIFICADA 300W 12v SOLTRONIX",
+  "category": "INVERTER",
+  "model": null,
+  "brand": "Soltronix",
+  "modelEvidence": "Only product name.",
+  "candidates": [],
+  "specs": null,
+  "source": null,
+  "datasheetUrl": null,
+  "notes": "No technical table/datasheet on supplier page (description empty) and no manufacturer datasheet found (generic import brand). Specs left null. Modified sine."
+ },
+ {
+  "name": "INVERSOR ONDA PURA 2000W 24v PHOENIX SOLAR ENERGY",
+  "category": "INVERTER",
+  "model": null,
+  "brand": "Phoenix Solar Energy",
+  "modelEvidence": "Supplier photo label 'PHOENIX SOLAR ENERGY 2000W POWER INVERTER DC 24V TO 230AC'; supplier infographic: pure sine, 220V 60Hz, 24V.",
+  "candidates": [],
+  "specs": null,
+  "source": null,
+  "datasheetUrl": null,
+  "notes": "No technical table/datasheet on supplier page (description empty) and no manufacturer datasheet found (generic import brand). Specs left null. Label/infographic: 24VDC, 220-230VAC 60Hz, pure sine."
+ },
+ {
+  "name": "INVERSOR ONDA MODIFICADA 1000W 12v PHOENIX SOLAR ENERGY",
+  "category": "INVERTER",
+  "model": null,
+  "brand": "Phoenix Solar Energy",
+  "modelEvidence": "Only product name.",
+  "candidates": [],
+  "specs": null,
+  "source": null,
+  "datasheetUrl": null,
+  "notes": "No technical table/datasheet on supplier page (description empty) and no manufacturer datasheet found (generic import brand). Specs left null. Modified sine."
+ },
+ {
+  "name": "INVERSOR ONDA MODIFICADA 600W 12v PHOENIX SOLAR ENERGY",
+  "category": "INVERTER",
+  "model": null,
+  "brand": "Phoenix Solar Energy",
+  "modelEvidence": "Only product name.",
+  "candidates": [],
+  "specs": null,
+  "source": null,
+  "datasheetUrl": null,
+  "notes": "No technical table/datasheet on supplier page (description empty) and no manufacturer datasheet found (generic import brand). Specs left null. Modified sine."
+ }
+]

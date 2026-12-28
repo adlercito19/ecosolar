@@ -1,0 +1,751 @@
+[
+ {
+  "name": "Inversor Cargador 3200W 24V MPPT 60A Must Solar (PV18-3224 VPM II)",
+  "category": "INVERTER",
+  "model": "PV18-3224 VPM II",
+  "brand": "Must",
+  "modelEvidence": "Supplier SKU 'PV18-3224 VPM II' and supplier-attached Must datasheet (PV1800 VPM II series) column PV18-3224 VPM II.",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 3200,
+   "acPeakPowerW": 6400,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": 160,
+   "mppts": [
+    {
+     "vMinV": 30,
+     "vMaxV": 128,
+     "maxInputCurrentA": null,
+     "maxShortCircuitCurrentA": null,
+     "maxStrings": null
+    }
+   ],
+   "maxPvPowerW": 1600,
+   "efficiency": 0.93,
+   "efficiencyType": "inverter peak (datasheet range 90%~93%); MPPT max 98%",
+   "batteryVoltageV": 24,
+   "maxChargeCurrentA": 120,
+   "maxChargeCurrentBasis": "combined PV+AC",
+   "maxSolarChargeCurrentA": 60,
+   "maxAcChargeCurrentA": 60,
+   "rcdType": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://ecosolarperu.com/wp-content/uploads/2026/11/ficha-tecnica-inversor-must-pv1800-vpm-ii-pv18-3224.pdf",
+  "notes": "Must catalog page hosted by supplier. Off-grid inverter-charger (no grid export) -> OFF_GRID, input said HYBRID. Surge 6400 VA. MPPT range marked 'Typ.'. Max PV input current not stated."
+ },
+ {
+  "name": "Inversor Cargador 3600W 24V MPPT 100A Must Solar",
+  "category": "INVERTER",
+  "model": "PV18-3624 PREM",
+  "brand": "Must",
+  "modelEvidence": "Supplier SKU 'PV18-3624 PREM'; Must PV1800 PREM datasheet has column PV18-3624 PREM (24V, 3600VA main+second load).",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 3000,
+   "acPeakPowerW": 6000,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": 400,
+   "mppts": [
+    {
+     "vMinV": 30,
+     "vMaxV": 320,
+     "maxInputCurrentA": 18,
+     "maxShortCircuitCurrentA": null,
+     "maxStrings": null
+    }
+   ],
+   "maxPvPowerW": 4000,
+   "efficiency": 0.93,
+   "efficiencyType": "inverter peak (range 90~93%)",
+   "batteryVoltageV": 24,
+   "maxChargeCurrentA": 100,
+   "maxChargeCurrentBasis": "combined max charge current (datasheet 'Maximum Charge Current')",
+   "maxSolarChargeCurrentA": 100,
+   "maxAcChargeCurrentA": 60,
+   "rcdType": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://aromatechlb.s3.eu-central-1.amazonaws.com/products/686d21aa9cf98.pdf",
+  "notes": "IMPORTANT: datasheet 'Rated Power (Main+Second Load)' 3600W, but 'Battery Mode (Main+Second Load)' 3000VA/3000W; acRatedPowerW set to 3000 (battery mode). Surge 6000W. MPPT range 'Typ.' Datasheet hosted by third party (aromatechlb S3); not the current mustsolar.com PREM table (which lists PV18-3524/3024 PREM but no 3624)."
+ },
+ {
+  "name": "INVERSOR FELICITY SOLAR 48V 8000VA/8000W / CONTROLADOR MPPT 150A PV 500V – IVEM8048",
+  "category": "INVERTER",
+  "model": "IVEM8048",
+  "brand": "Felicity Solar",
+  "modelEvidence": "Product name and supplier description name IVEM8048; Felicity IVEM series datasheet column IVEM8048.",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 8000,
+   "acPeakPowerW": 16000,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": 500,
+   "mppts": null,
+   "maxPvPowerW": 8000,
+   "efficiency": 0.93,
+   "efficiencyType": "inverter peak",
+   "batteryVoltageV": 48,
+   "maxChargeCurrentA": 150,
+   "maxChargeCurrentBasis": "combined PV+grid (datasheet 'Max. Charging Current(PV+Grid)')",
+   "maxSolarChargeCurrentA": 150,
+   "maxAcChargeCurrentA": null,
+   "rcdType": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://toplakuca.me/wp-content/uploads/2024/05/felicity-off-grid-hybrid-inverter-ivem-series.pdf",
+  "notes": "PARTIAL. Surge = '2* rated power for 5s'. MPPT data left null on purpose: Felicity datasheet gives 'PV Voltage Working Range 120V-500V' (layout unclear, may apply only to IVEM5048), supplier says 90-450 V; datasheet 'Max. Input Current 40A' (total, per-input split not stated; secondary sources say 20A x2 or 18A per connector); 2 PV inputs implied ('5000W for single PV'). Max PV power: datasheet 8000W, supplier 10000W, used 8000. Felicity latam site now only shows IVEM8048 II (different revision)."
+ },
+ {
+  "name": "Controlador Carga MPPT 120A Felicity Solar | SCCM12048",
+  "category": "CHARGE_CONTROLLER",
+  "model": "FL-SCCM12048",
+  "brand": "Felicity Solar",
+  "modelEvidence": "Product name 'SCCM12048'; supplier table column FL-SCCM12048.",
+  "candidates": [],
+  "specs": {
+   "type": "MPPT",
+   "batteryVoltagesV": [
+    12,
+    24,
+    48
+   ],
+   "maxOutputCurrentA": 120,
+   "maxPvVoltageV": 195,
+   "maxPvShortCircuitCurrentA": null,
+   "efficiency": 0.98
+  },
+  "source": "supplier",
+  "datasheetUrl": null,
+  "notes": "From supplier spec table (colspan checked in HTML: 195V applies to SCCM10048/12048). MPPT range 15-170V(12V)/30-170V(24V)/60-170V(48V). Max PV power 1650/3300/6600W at 12/24/48V. Efficiency 'hasta 98%' (max). Not confirmed by a manufacturer document."
+ },
+ {
+  "name": "Controlador Carga MPPT 60A 12/24/48V Felicity Solar | SCCM6048",
+  "category": "CHARGE_CONTROLLER",
+  "model": "FL-SCCM6048",
+  "brand": "Felicity Solar",
+  "modelEvidence": "Product name 'SCCM6048'; supplier table column FL-SCCM6048.",
+  "candidates": [],
+  "specs": {
+   "type": "MPPT",
+   "batteryVoltagesV": [
+    12,
+    24,
+    48
+   ],
+   "maxOutputCurrentA": 60,
+   "maxPvVoltageV": 145,
+   "maxPvShortCircuitCurrentA": null,
+   "efficiency": 0.98
+  },
+  "source": "supplier",
+  "datasheetUrl": null,
+  "notes": "From supplier spec table (145V cell spans SCCM4548/6048/8048, verified colspan=3). MPPT range 15-130V(12V)/30-130V(24V)/60-130V(48V). Max PV power 825/1650/3300W at 12/24/48V. Efficiency 'hasta 98%'. Not confirmed by a manufacturer document."
+ },
+ {
+  "name": "Controlador Carga MPPT 30A 12/24V Felicity Solar | SCCM3024",
+  "category": "CHARGE_CONTROLLER",
+  "model": "SCCM3024",
+  "brand": "Felicity Solar",
+  "modelEvidence": "Product name only; supplier page has no spec text (image only).",
+  "candidates": [],
+  "specs": null,
+  "source": null,
+  "datasheetUrl": null,
+  "notes": "No readable datasheet found (manuals.plus blocked, Felicity latam site has no page). Specs left null."
+ },
+ {
+  "name": "Inversor Cargador 1600W 12V MPPT 80A Must Solar ECO",
+  "category": "INVERTER",
+  "model": "PV18-1612 ECO",
+  "brand": "Must",
+  "modelEvidence": "Supplier SKU 'PV18-1612 ECO'; mustsolar.com PV1800 ECO table column PV18-1612 ECO.",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 1600,
+   "acPeakPowerW": 3200,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": 400,
+   "mppts": [
+    {
+     "vMinV": 30,
+     "vMaxV": 320,
+     "maxInputCurrentA": 16,
+     "maxShortCircuitCurrentA": null,
+     "maxStrings": null
+    }
+   ],
+   "maxPvPowerW": 2000,
+   "efficiency": 0.9,
+   "efficiencyType": "inverter peak, stated '>90%'",
+   "batteryVoltageV": 12,
+   "maxChargeCurrentA": 80,
+   "maxChargeCurrentBasis": "datasheet 'Maximum Charge Current'",
+   "maxSolarChargeCurrentA": 80,
+   "maxAcChargeCurrentA": 80,
+   "rcdType": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://www.mustsolar.com/product/pv1800-eco-series-1-6-6-2kw/",
+  "notes": "Rated 2000VA/1600W, dual output. Input said HYBRID; it is an off-grid inverter-charger (can run without battery, no grid export stated) -> OFF_GRID. MPPT range 'Typ.'."
+ },
+ {
+  "name": "Inversor Cargador 3000W 24V MPPT 100A Must Solar ECO",
+  "category": "INVERTER",
+  "model": "PV18-3024 ECO",
+  "brand": "Must",
+  "modelEvidence": "Supplier SKU 'PV18-3024 ECO'; supplier text 30-320VDC/Voc 400 matches mustsolar.com ECO column.",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 3000,
+   "acPeakPowerW": 6000,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": 400,
+   "mppts": [
+    {
+     "vMinV": 30,
+     "vMaxV": 320,
+     "maxInputCurrentA": 18,
+     "maxShortCircuitCurrentA": null,
+     "maxStrings": null
+    }
+   ],
+   "maxPvPowerW": 4000,
+   "efficiency": 0.9,
+   "efficiencyType": "inverter peak, stated '>90%'",
+   "batteryVoltageV": 24,
+   "maxChargeCurrentA": 100,
+   "maxChargeCurrentBasis": "datasheet 'Maximum Charge Current'",
+   "maxSolarChargeCurrentA": 100,
+   "maxAcChargeCurrentA": 60,
+   "rcdType": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://www.mustsolar.com/product/pv1800-eco-series-1-6-6-2kw/",
+  "notes": "MPPT range 'Typ.'."
+ },
+ {
+  "name": "Inversor Cargador 5000W 48V Felicity Solar MPPT 500V",
+  "category": "INVERTER",
+  "model": "IVEM5048",
+  "brand": "Felicity Solar",
+  "modelEvidence": "Supplier SKU 'FL-IVEM5048'; Felicity IVEM datasheet column IVEM5048; supplier table identical.",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 5000,
+   "acPeakPowerW": 10000,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": 500,
+   "mppts": [
+    {
+     "vMinV": 120,
+     "vMaxV": 500,
+     "maxInputCurrentA": 20,
+     "maxShortCircuitCurrentA": null,
+     "maxStrings": null
+    }
+   ],
+   "maxPvPowerW": 6000,
+   "efficiency": 0.93,
+   "efficiencyType": "inverter peak",
+   "batteryVoltageV": 48,
+   "maxChargeCurrentA": 100,
+   "maxChargeCurrentBasis": "combined PV+grid",
+   "maxSolarChargeCurrentA": 100,
+   "maxAcChargeCurrentA": null,
+   "rcdType": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://toplakuca.me/wp-content/uploads/2024/05/felicity-off-grid-hybrid-inverter-ivem-series.pdf",
+  "notes": "Surge '2* rated power for 5s'. PV working range 120-500V (upper end equals Voc max - leave margin). Min startup 125V. Max input current 20A. Do not confuse with IVEM5048-LV (110V) on Felicity latam site."
+ },
+ {
+  "name": "Inversor Cargador 1000W 12V IVCM1012 Felicity Solar",
+  "category": "INVERTER",
+  "model": "IVCM1012",
+  "brand": "Felicity Solar",
+  "modelEvidence": "Product name and supplier description 'FL-IVCM1012'; supplier table column IVCM1012.",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 1000,
+   "acPeakPowerW": 2000,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": 95,
+   "mppts": [
+    {
+     "vMinV": 15,
+     "vMaxV": 80,
+     "maxInputCurrentA": 35,
+     "maxShortCircuitCurrentA": null,
+     "maxStrings": null
+    }
+   ],
+   "maxPvPowerW": 900,
+   "efficiency": null,
+   "efficiencyType": null,
+   "batteryVoltageV": 12,
+   "maxChargeCurrentA": 80,
+   "maxChargeCurrentBasis": "combined PV+grid",
+   "maxSolarChargeCurrentA": 60,
+   "maxAcChargeCurrentA": 20,
+   "rcdType": null
+  },
+  "source": "supplier",
+  "datasheetUrl": null,
+  "notes": "From supplier spec table (colspans verified). 'Corriente de entrada máxima 35A' assumed PV input current (row under solar section). Inverter efficiency not given (only line mode >95%). Not confirmed by manufacturer document. URL slug says 'mppt-20a' but table says 60A solar."
+ },
+ {
+  "name": "Inversor Cargador 6000W 48V MPPT 120A Must Solar",
+  "category": "INVERTER",
+  "model": "PV19-6048 EXP",
+  "brand": "Must",
+  "modelEvidence": "Supplier description names PV1900 EXP, Voc 500V; 6000W/48V/120A matches mustsolar.com column PV19-6048 EXP.",
+  "candidates": [
+   "PV18-6048 PRO II (identical solar specs, 92% eff)"
+  ],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 6000,
+   "acPeakPowerW": 12000,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": 500,
+   "mppts": [
+    {
+     "vMinV": 120,
+     "vMaxV": 430,
+     "maxInputCurrentA": null,
+     "maxShortCircuitCurrentA": null,
+     "maxStrings": null
+    }
+   ],
+   "maxPvPowerW": 6000,
+   "efficiency": 0.98,
+   "efficiencyType": "inverter peak as stated by manufacturer",
+   "batteryVoltageV": 48,
+   "maxChargeCurrentA": 120,
+   "maxChargeCurrentBasis": "datasheet 'Maximum Charge Current'",
+   "maxSolarChargeCurrentA": 120,
+   "maxAcChargeCurrentA": 100,
+   "rcdType": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://www.mustsolar.com/product/pv1900-exp-series-4-6kw/",
+  "notes": "Supplier text says MPPT 150~450V (conflicts with manufacturer 120~430V; used manufacturer). Voc 500V (450V in parallel). Max PV input current not stated for this model. 98% peak inverter efficiency is what the page says."
+ },
+ {
+  "name": "INVERSOR CARGADOR 5500W 48V MPPT 120A MUST SOLAR (PV18-5548 PRO)",
+  "category": "INVERTER",
+  "model": "PV18-5548 PRO",
+  "brand": "Must",
+  "modelEvidence": "Model code in product name; Must PV1800 PRO series datasheet column PV18-5548 PRO; 120A matches.",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 5500,
+   "acPeakPowerW": 11000,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": 450,
+   "mppts": [
+    {
+     "vMinV": 150,
+     "vMaxV": 430,
+     "maxInputCurrentA": null,
+     "maxShortCircuitCurrentA": null,
+     "maxStrings": null
+    }
+   ],
+   "maxPvPowerW": 6000,
+   "efficiency": 0.9,
+   "efficiencyType": "inverter peak",
+   "batteryVoltageV": 48,
+   "maxChargeCurrentA": 120,
+   "maxChargeCurrentBasis": "datasheet 'Maximum Charge Current'",
+   "maxSolarChargeCurrentA": 120,
+   "maxAcChargeCurrentA": 100,
+   "rcdType": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://www.rcscomponents.kiev.ua/datasheets/PV1800_PRO_series_MUST_Energy.pdf",
+  "notes": "Must datasheet hosted by third party (rcscomponents.kiev.ua). Supplier page has no spec text. Max PV input current not stated."
+ },
+ {
+  "name": "CONTROLADOR MPPT 100A 12/24/48V MUST SOLAR | PC18-10015F",
+  "category": "CHARGE_CONTROLLER",
+  "model": "PC18-10015F",
+  "brand": "Must",
+  "modelEvidence": "Model code in product name and supplier description; Must PC1800F datasheet column PC18-10015F.",
+  "candidates": [],
+  "specs": {
+   "type": "MPPT",
+   "batteryVoltagesV": [
+    12,
+    24,
+    36,
+    48
+   ],
+   "maxOutputCurrentA": 100,
+   "maxPvVoltageV": 145,
+   "maxPvShortCircuitCurrentA": null,
+   "efficiency": 0.98
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://cdn.shopify.com/s/files/1/0666/9582/3591/files/PC18-10015F.pdf",
+  "notes": "Efficiency = peak conversion 98% (MPPT tracking 99%). 12/24/48 auto, 36V by setting. MPPT range 60~130V listed (48V column). Max input power 1550/3100/4650/6200W at 12/24/36/48V. 100A continuous at 40C."
+ },
+ {
+  "name": "CONTROLADOR MPPT 80A 12/24/48V MUST SOLAR",
+  "category": "CHARGE_CONTROLLER",
+  "model": "PC18-8015F",
+  "brand": "Must",
+  "modelEvidence": "Supplier description: 'controlador de carga solar Must PC18-8015F'. Datasheet column PC18-8015F.",
+  "candidates": [],
+  "specs": {
+   "type": "MPPT",
+   "batteryVoltagesV": [
+    12,
+    24,
+    36,
+    48
+   ],
+   "maxOutputCurrentA": 80,
+   "maxPvVoltageV": 145,
+   "maxPvShortCircuitCurrentA": null,
+   "efficiency": 0.98
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://cdn.shopify.com/s/files/1/0666/9582/3591/files/PC18-10015F.pdf",
+  "notes": "IMPORTANT: max solar input voltage is 100V with 12V battery, 145V for 24/36/48V (maxPvVoltageV=145 valid only for 24-48V). MPPT 15~95V(12V)/30~130V(24V)/45~130V(36V)/60~130V(48V). Max input power 1250/2500/3750/5000W. Supplier body text wrongly says 100 A."
+ },
+ {
+  "name": "CONTROLADOR MPPT 60A 12/24/48V MUST SOLAR",
+  "category": "CHARGE_CONTROLLER",
+  "model": "PC18-6015F",
+  "brand": "Must",
+  "modelEvidence": "Supplier short description 'PC18-6015F'. Datasheet column PC18-6015F.",
+  "candidates": [],
+  "specs": {
+   "type": "MPPT",
+   "batteryVoltagesV": [
+    12,
+    24,
+    36,
+    48
+   ],
+   "maxOutputCurrentA": 60,
+   "maxPvVoltageV": 145,
+   "maxPvShortCircuitCurrentA": null,
+   "efficiency": 0.98
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://cdn.shopify.com/s/files/1/0666/9582/3591/files/PC18-10015F.pdf",
+  "notes": "IMPORTANT: max solar input voltage 100V with 12V battery, 145V for 24/36/48V. MPPT 15~95V(12V)/30~130V(24V)/45~130V(36V)/60~130V(48V). Max input power 940/1880/2820/3760W. Supplier body text wrongly says 100 A."
+ },
+ {
+  "name": "Inversor Cargador 12000W 48V MPPT 200A Must Solar (PV35-12048 PRO)",
+  "category": "INVERTER",
+  "model": null,
+  "brand": "Must",
+  "modelEvidence": "Name says PV35-12048 PRO, but supplier specs (MPPT 60-235V, max 250V, PV 200A, 10000W) match the PV3600 PRO-12K (64~235V, Voc 245V), not the PV3500 PRO-12K datasheet (64~147V, Voc 147V).",
+  "candidates": [
+   "PV35 PRO-12K (PV3500 PRO; Voc 147V)",
+   "PV36 PRO-12K (PV3600 PRO; Voc 245V, 200A PV option)"
+  ],
+  "specs": null,
+  "source": null,
+  "datasheetUrl": null,
+  "notes": "Conflict on PV voltage (147V vs 245V), so specs left null. AC side is the same in both: 12kW, surge 36kVA, 48V, AC charge max 140A. Sources read: https://autosolar.pe/pdf/FICHA-INVERSOR-MUST-PV30-MPPT-5000W.pdf ; https://www.mustsolar.com/product/pv3600-pro-series-8-12kw/"
+ },
+ {
+  "name": "Inversor Cargador 6000W 48V MPPT 80A Must Solar (PV35-6048 PRO)",
+  "category": "INVERTER",
+  "model": "PV35 PRO-6K (PV35-6048 PRO)",
+  "brand": "Must",
+  "modelEvidence": "Model in product name; Must PV3500 PRO datasheet column 6K (48V).",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 6000,
+   "acPeakPowerW": 18000,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": 147,
+   "mppts": [
+    {
+     "vMinV": 64,
+     "vMaxV": 147,
+     "maxInputCurrentA": null,
+     "maxShortCircuitCurrentA": null,
+     "maxStrings": null
+    }
+   ],
+   "maxPvPowerW": 4000,
+   "efficiency": null,
+   "efficiencyType": null,
+   "batteryVoltageV": 48,
+   "maxChargeCurrentA": 80,
+   "maxChargeCurrentBasis": "solar 80A and AC 80A given separately; combined not stated",
+   "maxSolarChargeCurrentA": 80,
+   "maxAcChargeCurrentA": 80,
+   "rcdType": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://autosolar.pe/pdf/FICHA-INVERSOR-MUST-PV30-MPPT-5000W.pdf",
+  "notes": "CONFLICT: supplier lists MPPT 60-130V and max 145V (lower than datasheet 147V); safer to use 145V. vMaxV equals Voc in datasheet. Inverter peak efficiency for 6K ambiguous (>85% or >88%) -> null; MPPT max eff >98%. Surge 18kW (20ms). Low-frequency."
+ },
+ {
+  "name": "Inversor Cargador 5000W 48V MPPT 80A Must Solar (PV18-5048 VHM)",
+  "category": "INVERTER",
+  "model": "PV18-5048 VHM",
+  "brand": "Must",
+  "modelEvidence": "Model in product name; supplier specs (145V, 60-130V, 4000W, 80A) match Must PV1800 VHM datasheet column PV18-5048 VHM.",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 5000,
+   "acPeakPowerW": 10000,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": 145,
+   "mppts": [
+    {
+     "vMinV": 60,
+     "vMaxV": 130,
+     "maxInputCurrentA": null,
+     "maxShortCircuitCurrentA": null,
+     "maxStrings": null
+    }
+   ],
+   "maxPvPowerW": 4000,
+   "efficiency": 0.93,
+   "efficiencyType": "inverter peak",
+   "batteryVoltageV": 48,
+   "maxChargeCurrentA": 140,
+   "maxChargeCurrentBasis": "combined (datasheet 'Maximum Charge Current')",
+   "maxSolarChargeCurrentA": 80,
+   "maxAcChargeCurrentA": 60,
+   "rcdType": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://cptechmaroc.ma/wp-content/uploads/2023/05/15-PV1800VHM.pdf",
+  "notes": "Must datasheet hosted by distributor (cptechmaroc). Older series, not on current mustsolar.com."
+ },
+ {
+  "name": "Inversor Cargador 5200W 48V MPPT 80A Must Solar (PV18-5248 PRO)",
+  "category": "INVERTER",
+  "model": "PV18-5248 PRO",
+  "brand": "Must",
+  "modelEvidence": "Model in product name; supplier specs (150-430V, 450V, 80A) match Must PV1800 PRO datasheet.",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 5200,
+   "acPeakPowerW": 10400,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": 450,
+   "mppts": [
+    {
+     "vMinV": 150,
+     "vMaxV": 430,
+     "maxInputCurrentA": 18,
+     "maxShortCircuitCurrentA": null,
+     "maxStrings": null
+    }
+   ],
+   "maxPvPowerW": 5000,
+   "efficiency": 0.9,
+   "efficiencyType": "inverter peak",
+   "batteryVoltageV": 48,
+   "maxChargeCurrentA": 80,
+   "maxChargeCurrentBasis": "datasheet 'Maximum Charge Current' (80A variant)",
+   "maxSolarChargeCurrentA": 80,
+   "maxAcChargeCurrentA": 60,
+   "rcdType": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://www.rcscomponents.kiev.ua/datasheets/PV1800_PRO_series_MUST_Energy.pdf",
+  "notes": "Datasheet lists two 5248 variants: 5000W PV/80A solar/60A AC and 6000W PV/100A/80A; product is the 80A one, so 5000W used (supplier says 6000W). 18A max PV current from an older Must PV1800 PRO sheet (https://220volt.com.ua/storage/catalog_products/174134/files/must-pv18-5248-pro.pdf, which gives MPPT 150~450V and eff 90~93%)."
+ },
+ {
+  "name": "Inversor Cargador 3000W 24V MPPT 60A Must Solar VPM",
+  "category": "INVERTER",
+  "model": "PV18-3024 VPM",
+  "brand": "Must",
+  "modelEvidence": "Supplier says 'PV1800 VPM', 3000W/24V, surge 6000VA, PV 1500W, 60A: matches Must PV1800 VPM datasheet column PV18-3024 VPM.",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 3000,
+   "acPeakPowerW": 6000,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": 145,
+   "mppts": [
+    {
+     "vMinV": 30,
+     "vMaxV": 120,
+     "maxInputCurrentA": null,
+     "maxShortCircuitCurrentA": null,
+     "maxStrings": null
+    }
+   ],
+   "maxPvPowerW": 1500,
+   "efficiency": 0.93,
+   "efficiencyType": "inverter peak (range 90%~93%)",
+   "batteryVoltageV": 24,
+   "maxChargeCurrentA": 80,
+   "maxChargeCurrentBasis": "combined (datasheet 'Maximum Charge Current')",
+   "maxSolarChargeCurrentA": 60,
+   "maxAcChargeCurrentA": 30,
+   "rcdType": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://cptechmaroc.ma/wp-content/uploads/2023/05/16-PV1800-VPM.pdf",
+  "notes": "AC charge '20A or 30A'. Supplier wrongly gives MPPT 30~145V; datasheet 30~120V. Datasheet hosted by distributor."
+ },
+ {
+  "name": "Inversor Cargador 3000W 24V MPPT 80A Must Solar VHM",
+  "category": "INVERTER",
+  "model": "PV18-3024 VHM",
+  "brand": "Must",
+  "modelEvidence": "Name VHM 3000W 24V 80A; supplier specs (145V, 30-130V, 2000W, 80A) match Must PV1800 VHM column PV18-3024 VHM.",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 3000,
+   "acPeakPowerW": 6000,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": 145,
+   "mppts": [
+    {
+     "vMinV": 30,
+     "vMaxV": 130,
+     "maxInputCurrentA": null,
+     "maxShortCircuitCurrentA": null,
+     "maxStrings": null
+    }
+   ],
+   "maxPvPowerW": 2000,
+   "efficiency": 0.93,
+   "efficiencyType": "inverter peak",
+   "batteryVoltageV": 24,
+   "maxChargeCurrentA": 80,
+   "maxChargeCurrentBasis": "combined (datasheet 'Maximum Charge Current')",
+   "maxSolarChargeCurrentA": 80,
+   "maxAcChargeCurrentA": 30,
+   "rcdType": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://cptechmaroc.ma/wp-content/uploads/2023/05/15-PV1800VHM.pdf",
+  "notes": "AC charge '20A/30A' (supplier claims 80A AC charger and 45 kg; datasheet says 11 kg)."
+ },
+ {
+  "name": "Inversor Cargador 1000W 12V MPPT 60A Must Solar",
+  "category": "INVERTER",
+  "model": "PV18-1012 VPM",
+  "brand": "Must",
+  "modelEvidence": "Supplier: 1000W 12V MPPT 60A 'VPM', 20A battery charger, dimensions 225x355x92 = datasheet PV18-1012 VPM.",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 1000,
+   "acPeakPowerW": 2000,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": 75,
+   "mppts": [
+    {
+     "vMinV": 15,
+     "vMaxV": 75,
+     "maxInputCurrentA": null,
+     "maxShortCircuitCurrentA": null,
+     "maxStrings": null
+    }
+   ],
+   "maxPvPowerW": 625,
+   "efficiency": 0.93,
+   "efficiencyType": "inverter peak (range 90%~93%)",
+   "batteryVoltageV": 12,
+   "maxChargeCurrentA": 70,
+   "maxChargeCurrentBasis": "combined (datasheet 'Maximum Charge Current')",
+   "maxSolarChargeCurrentA": 60,
+   "maxAcChargeCurrentA": 20,
+   "rcdType": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://cptechmaroc.ma/wp-content/uploads/2023/05/16-PV1800-VPM.pdf",
+  "notes": "AC charge '10A or 20A'. vMaxV equals Voc 75V (needs 12V-class panels / 36-cell)."
+ },
+ {
+  "name": "Inversor Cargador 1200W 12V MPPT 60A VPM Must Solar PV18-1212 VPM",
+  "category": "INVERTER",
+  "model": "PV18-1212 VPM",
+  "brand": "Must",
+  "modelEvidence": "Model code only from supplier product name; not in any Must datasheet found (PV1800 VPM sheet has PV18-1012 VPM only).",
+  "candidates": [],
+  "specs": null,
+  "source": null,
+  "datasheetUrl": null,
+  "notes": "No datasheet found for 1200W 12V VPM; specs null."
+ },
+ {
+  "name": "Inversor Cargador 720W 12V PWM 50A Must Solar",
+  "category": "INVERTER",
+  "model": null,
+  "brand": "Must",
+  "modelEvidence": "Supplier: 720W 12V, modified sine, low frequency, PWM 50A; image file 'pv1300-03'. Current Must PV1300 series (PV13-1012/1512) is 600W/1000W, no 720W model.",
+  "candidates": [
+   "Must PV1300 series (PWM 50A, Voc 55V) - wattage mismatch"
+  ],
+  "specs": null,
+  "source": null,
+  "datasheetUrl": null,
+  "notes": "Not identified; specs null."
+ },
+ {
+  "name": "Inversor Cargador 800W 12V 25A Must Solar (EP20-8012Pro)",
+  "category": "INVERTER",
+  "model": "EP20-0812 PRO",
+  "brand": "Must",
+  "modelEvidence": "Supplier name EP20-8012Pro / 'EP2000 PRO' 800W 12V 25A; Must EP2000 PRO table column EP20-0812 PRO (800W, 25A AC charge).",
+  "candidates": [],
+  "specs": {
+   "type": "OFF_GRID",
+   "acRatedPowerW": 800,
+   "acPeakPowerW": 2400,
+   "phases": 1,
+   "acVoltageV": 230,
+   "maxDcVoltageV": null,
+   "mppts": [],
+   "maxPvPowerW": null,
+   "efficiency": null,
+   "efficiencyType": null,
+   "batteryVoltageV": 12,
+   "maxChargeCurrentA": 25,
+   "maxChargeCurrentBasis": "AC charger only (no PV input)",
+   "maxSolarChargeCurrentA": null,
+   "maxAcChargeCurrentA": 25,
+   "rcdType": null
+  },
+  "source": "manufacturer",
+  "datasheetUrl": "https://www.mustsolar.com/product/ep2000-pro-black-series-dc12v-300-1000w/",
+  "notes": "Inverter-charger without PV input. Specs from current 'EP2000 PRO Black' page; supplier unit may be the older non-Black EP2000 PRO. Surge 2400VA. Peak efficiency '>75% / >81%' (cannot tell which is 12V) -> null. Output 220 or 230VAC."
+ }
+]
