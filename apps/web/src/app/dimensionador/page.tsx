@@ -445,10 +445,16 @@ function DimensionadorContent() {
 
             <div className="mt-4 pt-4 border-t border-slate-800 flex flex-col md:flex-row md:items-end justify-between gap-4">
               {canSeeCosts ? (
-                <div className="rounded-xl bg-amber-500/10 border border-amber-500/30 px-4 py-2.5 text-xs space-y-1">
-                  <p className="text-amber-300 font-bold">Resumen Interno de Rentabilidad (Solo Gerencia)</p>
+                <div className="rounded-xl bg-amber-500/10 border border-amber-500/30 px-4 py-3 text-xs space-y-1">
+                  <p className="text-amber-300 font-bold">Desglose Interno (Solo Gerencia — compara vs. tu proveedor)</p>
                   <p className="text-slate-300">
-                    Costo estimado: <strong>S/ {active.internalCostPen.toFixed(2)}</strong> · Utilidad bruta:{' '}
+                    Costo equipos proveedor (inc. IGV):{' '}
+                    <strong className="text-white">
+                      S/ {(active.items.reduce((a, it) => a + it.costPen * it.qty, 0) * 1.18).toFixed(2)}
+                    </strong>
+                  </p>
+                  <p className="text-slate-300">
+                    Tu utilidad + margen total (sin IGV):{' '}
                     <strong className="text-[#A3FF12]">
                       S/ {(active.subtotalPen - active.internalCostPen).toFixed(2)}
                     </strong>

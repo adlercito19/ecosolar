@@ -131,7 +131,9 @@ export function calculateSolarProposals(
       ? Math.max(loadTotalDayKwh, avgMonthlyKwhFromBill / 30, 3)
       : Math.max(avgMonthlyKwhFromBill / 30, loadTotalDayKwh, 8);
 
-  const nightShare = loadTotalDayKwh > 0 ? loadNightKwh / loadTotalDayKwh : 0.45;
+  // Si se dimensiona desde recibo y el cuadro de cargas es solo parcial, usar perfil residencial estándar (35% noche)
+  const billDominates = avgMonthlyKwhFromBill > 0 && avgMonthlyKwhFromBill / 30 > loadTotalDayKwh * 1.4;
+  const nightShare = !billDominates && loadTotalDayKwh > 0 ? loadNightKwh / loadTotalDayKwh : 0.35;
   const pr = visit.systemType === 'OFF_GRID' ? 0.76 : 0.80;
   const hsp = Math.max(visit.hsp || 5.2, 3.0);
   const currentBillPen =
