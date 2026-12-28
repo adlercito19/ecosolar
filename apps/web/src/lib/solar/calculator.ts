@@ -1,4 +1,4 @@
-import type { CatalogItem, OfflineVisit, QuoteMode, SavedQuote } from '@/lib/offline/db';
+import type { CatalogItem, CategoryMargins, OfflineVisit, ProductCategory, QuoteMode, SavedQuote } from '@/lib/offline/db';
 import { inferSpecsFromName } from './datasheetHelper';
 import { getPeruZoneProfile } from './peruZoneAlerts';
 
@@ -62,6 +62,7 @@ export function calculateSolarProposals(
     penPerUsd: number;
     mode: QuoteMode;
     globalMarginOverridePct?: number | null;
+    categoryMargins?: Partial<CategoryMargins>;
     discountPct?: number;
     customInstallPen?: number | null;
     customTransportPen?: number | null;
@@ -73,6 +74,7 @@ export function calculateSolarProposals(
     penPerUsd,
     mode,
     globalMarginOverridePct,
+    categoryMargins,
     discountPct = 0,
     includeCneSafetyKit = false,
     roundStepPen = 1,
@@ -291,13 +293,22 @@ export function calculateSolarProposals(
 
     // Armar lista de materiales valorizada desde el catálogo
     const items: SavedQuote['items'] = [];
-    const pushItem = (catItem: CatalogItem | undefined, fallbackName: string, cat: string, qty: number, fallbackCostPen: number) => {
+    const pushItem = (
+      catItem: CatalogItem | undefined,
+      fallbackName: string,
+      cat: ProductCategory,
+      qty: number,
+      fallbackCostPen: number,
+    ) => {
       if (qty <= 0) return;
       const costPen = catItem ? costInPenNet(catItem, penPerUsd) : fallbackCostPen;
-      const marginPct = globalMarginOverridePct ?? catItem?.marginPct ?? 26;
+      const marginPct =
+        categoryMargins?.[cat] ?? globalMarginOverridePct ?? catItem?.marginPct ?? 25;
       const unitPricePen = round2(costPen * (1 + marginPct / 100));
       items.push({
         id: `${id}-${cat}-${items.length}`,
+        catalogId: catItem?.id,
+        supplier: catItem?.supplier ?? 'Eco Solar Perú',
         name: catItem?.name ?? fallbackName,
         category: cat,
         qty,
