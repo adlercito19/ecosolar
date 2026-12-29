@@ -34,7 +34,13 @@ import {
   type SavedQuote,
   type SupplierRecord,
 } from '@/lib/offline/db';
-import { calculateSolarProposals, costInPenNet } from '@/lib/solar/calculator';
+import {
+  calculateSolarProposals,
+  COMMERCIAL_PERU_KNOBS,
+  costInPenNet,
+  STRICT_ENGINEERING_KNOBS,
+  type SizingKnobs,
+} from '@/lib/solar/calculator';
 import { QuotePresentation916 } from '@/components/presentation/QuotePresentation916';
 import { ElectricalSchematic } from '@/components/schematic/ElectricalSchematic';
 import { downloadQuotePdf, downloadSupplierOrderPdf } from '@/lib/pdf/quotePdf';
@@ -115,8 +121,10 @@ function DimensionadorContent() {
   const [customInstall, setCustomInstall] = useState<string>('');
   const [customTransport, setCustomTransport] = useState<string>('');
   const [includeCneSafetyKit, setIncludeCneSafetyKit] = useState(false);
-  const [roundStepPen, setRoundStepPen] = useState<0 | 1 | 5>(1);
+  const [roundStepPen, setRoundStepPen] = useState<0 | 1 | 5>(0);
   const [tariffCode, setTariffCode] = useState<PeruTariffCode>('BT5B');
+  const [knobs, setKnobs] = useState<SizingKnobs>(COMMERCIAL_PERU_KNOBS);
+  const [showConsole, setShowConsole] = useState(false);
   const [savedNotice, setSavedNotice] = useState('');
 
   // Editable BOM Overrides (allows swapping equipment, changing qty/meters, adding/deleting rows!)
@@ -163,9 +171,29 @@ function DimensionadorContent() {
         customTransportPen: customTransport !== '' ? Number(customTransport) : null,
         includeCneSafetyKit,
         roundStepPen,
+        knobs,
       }),
-    [visit, catalog, penPerUsd, mode, catMargins, discountPct, customInstall, customTransport, includeCneSafetyKit, roundStepPen],
+    [visit, catalog, penPerUsd, mode, catMargins, discountPct, customInstall, customTransport, includeCneSafetyKit, roundStepPen, knobs],
   );
+
+  // Referencia paralela para mostrar el delta exacto Comercial Perú vs. Ingeniería Estricta
+  const comparisonPair = useMemo(() => {
+    const comm = calculateSolarProposals(visit, catalog, {
+      penPerUsd,
+      mode,
+      categoryMargins: catMargins,
+      includeCneSafetyKit,
+      knobs: COMMERCIAL_PERU_KNOBS,
+    })[0];
+    const strict = calculateSolarProposals(visit, catalog, {
+      penPerUsd,
+      mode,
+      categoryMargins: catMargins,
+      includeCneSafetyKit,
+      knobs: STRICT_ENGINEERING_KNOBS,
+    })[0];
+    return { comm, strict };
+  }, [visit, catalog, penPerUsd, mode, catMargins, includeCneSafetyKit]);
 
   const baseActive = proposals[selectedIdx] ?? proposals[0];
 
@@ -531,23 +559,182 @@ function DimensionadorContent() {
         </div>
       )}
 
+      {/* DUAL-MODE SIZER CONSOLE (Comercial Perú vs Ingeniería Estricta + Live Sliders) */}
+      <section className="solar-card p-4 space-y-3 border-sky-500/35">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setKnobs(COMMERCIAL_PERU_KNOBS);
+                setEditedItems(null);
+              }}
+              className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+                knobs.preset === 'COMMERCIAL_PERU'
+                  ? 'bg-[#A3FF12] text-slate-950'
+                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+              }`}
+            >
+              Modo Comercial / Proveedor Perú
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setKnobs(STRICT_ENGINEERING_KNOBS);
+                setEditedItems(null);
+              }}
+              className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+                knobs.preset === 'STRICT_ENGINEERING'
+                  ? 'bg-sky-400 text-slate-950'
+                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+              }`}
+            >
+              Modo Ingeniería Estricta (Peor Mes)
+            </button>
+            {knobs.preset === 'CUSTOM' && (
+              <span className="rounded-full bg-amber-500/20 border border-amber-400/40 px-2.5 py-1 text-[10px] font-bold text-amber-300">
+                Personalizado
+              </span>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowConsole((v) => !v)}
+            className="text-xs font-semibold text-sky-400 hover:text-sky-300"
+          >
+            {showConsole ? 'Ocultar Perillas de Cálculo ▲' : 'Ajustar Perillas (HSP / PR / DoD / Noches) ▼'}
+          </button>
+        </div>
+
+        {/* Delta Comparison Strip */}
+        {comparisonPair.comm && comparisonPair.strict && (
+          <div className="rounded-xl bg-slate-900/90 border border-slate-800 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <span className="text-slate-300">
+              <strong className="text-[#A3FF12]">Comercial Perú:</strong> {comparisonPair.comm.panelCount} paneles ({comparisonPair.comm.pvKwp} kWp) · {comparisonPair.comm.batteryKwh} kWh ·{' '}
+              <strong>S/ {comparisonPair.comm.totalPen.toLocaleString('es-PE', { minimumFractionDigits: 2 })}</strong>
+            </span>
+            <span className="text-slate-400">vs.</span>
+            <span className="text-slate-300">
+              <strong className="text-sky-300">Ingeniería Estricta (Invierno):</strong> {comparisonPair.strict.panelCount} paneles ({comparisonPair.strict.pvKwp} kWp) · {comparisonPair.strict.batteryKwh} kWh ·{' '}
+              <strong>S/ {comparisonPair.strict.totalPen.toLocaleString('es-PE', { minimumFractionDigits: 2 })}</strong>
+            </span>
+          </div>
+        )}
+
+        {showConsole && (
+          <div className="grid grid-cols-2 md:grid-cols-6 gap-3 pt-2 border-t border-slate-800 text-xs">
+            <div>
+              <label className="text-[10px] text-slate-400 block mb-1">Base HSP</label>
+              <select
+                className="input-solar text-xs"
+                value={knobs.useWorstMonthHsp ? 'WORST' : 'ANNUAL'}
+                onChange={(e) => {
+                  setKnobs({ ...knobs, preset: 'CUSTOM', useWorstMonthHsp: e.target.value === 'WORST' });
+                  setEditedItems(null);
+                }}
+              >
+                <option value="ANNUAL">Promedio Anual</option>
+                <option value="WORST">Peor Mes (Invierno)</option>
+              </select>
+            </div>
+            <div>
+              <label className="text-[10px] text-slate-400 block mb-1">PR Eficiencia ({knobs.pr})</label>
+              <input
+                type="range"
+                min="0.65"
+                max="0.88"
+                step="0.01"
+                className="w-full accent-[#A3FF12]"
+                value={knobs.pr}
+                onChange={(e) => {
+                  setKnobs({ ...knobs, preset: 'CUSTOM', pr: Number(e.target.value) });
+                  setEditedItems(null);
+                }}
+              />
+            </div>
+            <div>
+              <label className="text-[10px] text-slate-400 block mb-1">Cobertura ({knobs.coveragePct}%)</label>
+              <input
+                type="range"
+                min="50"
+                max="120"
+                step="5"
+                className="w-full accent-[#A3FF12]"
+                value={knobs.coveragePct}
+                onChange={(e) => {
+                  setKnobs({ ...knobs, preset: 'CUSTOM', coveragePct: Number(e.target.value) });
+                  setEditedItems(null);
+                }}
+              />
+            </div>
+            <div>
+              <label className="text-[10px] text-slate-400 block mb-1">% Nocturno ({knobs.nightSharePct}%)</label>
+              <input
+                type="range"
+                min="20"
+                max="70"
+                step="5"
+                className="w-full accent-sky-400"
+                value={knobs.nightSharePct}
+                onChange={(e) => {
+                  setKnobs({ ...knobs, preset: 'CUSTOM', nightSharePct: Number(e.target.value) });
+                  setEditedItems(null);
+                }}
+              />
+            </div>
+            <div>
+              <label className="text-[10px] text-slate-400 block mb-1">DoD Batería ({knobs.dodPct}%)</label>
+              <input
+                type="range"
+                min="50"
+                max="95"
+                step="5"
+                className="w-full accent-emerald-400"
+                value={knobs.dodPct}
+                onChange={(e) => {
+                  setKnobs({ ...knobs, preset: 'CUSTOM', dodPct: Number(e.target.value) });
+                  setEditedItems(null);
+                }}
+              />
+            </div>
+            <label className="flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer pt-3">
+              <input
+                type="checkbox"
+                checked={knobs.includeInverterIdle}
+                onChange={(e) => {
+                  setKnobs({ ...knobs, preset: 'CUSTOM', includeInverterIdle: e.target.checked });
+                  setEditedItems(null);
+                }}
+              />
+              Incluir standby (+1.2 kWh/d)
+            </label>
+          </div>
+        )}
+      </section>
+
       {/* Commercial Controls Bar */}
       <section className="solar-card p-4 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
-              onClick={() => setMode('LLAVE_EN_MANO')}
+              onClick={() => {
+                setMode('LLAVE_EN_MANO');
+                setEditedItems(null);
+              }}
               className={`rounded-xl px-3 py-2 text-xs font-bold inline-flex items-center gap-1.5 ${mode === 'LLAVE_EN_MANO' ? 'bg-[#2563FF] text-white' : 'bg-slate-800 text-slate-300'}`}
             >
-              <Wrench className="h-3.5 w-3.5" /> Con Instalación
+              <Wrench className="h-3.5 w-3.5" /> Con Instalación (Equipos a Costo Proveedor)
             </button>
             <button
               type="button"
-              onClick={() => setMode('SOLO_EQUIPOS')}
+              onClick={() => {
+                setMode('SOLO_EQUIPOS');
+                setEditedItems(null);
+              }}
               className={`rounded-xl px-3 py-2 text-xs font-bold inline-flex items-center gap-1.5 ${mode === 'SOLO_EQUIPOS' ? 'bg-[#2563FF] text-white' : 'bg-slate-800 text-slate-300'}`}
             >
-              <Package className="h-3.5 w-3.5" /> Solo Equipos
+              <Package className="h-3.5 w-3.5" /> Solo Equipos (Con Utilidad por Categoría)
             </button>
             <button
               type="button"

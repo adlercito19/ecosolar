@@ -1,6 +1,52 @@
-import type { CatalogItem, CategoryMargins, OfflineVisit, ProductCategory, QuoteMode, SavedQuote } from '@/lib/offline/db';
+import type {
+  CatalogItem,
+  CategoryMargins,
+  OfflineVisit,
+  ProductCategory,
+  QuoteMode,
+  SavedQuote,
+} from '@/lib/offline/db';
 import { inferSpecsFromName } from './datasheetHelper';
 import { getPeruZoneProfile } from './peruZoneAlerts';
+import { PERU_LOCATIONS } from './peruLocations';
+
+export type SizingPresetMode = 'COMMERCIAL_PERU' | 'STRICT_ENGINEERING' | 'CUSTOM';
+
+export interface SizingKnobs {
+  preset: SizingPresetMode;
+  useWorstMonthHsp: boolean;
+  pr: number; // 0.65 - 0.88
+  coveragePct: number; // 50 - 120
+  nightSharePct: number; // 20 - 70
+  backupNights: number; // 0.5 - 2.0 (hybrid)
+  dodPct: number; // 45 - 95
+  includeInverterIdle: boolean; // +1.2 kWh/day standby
+  pumpOversizeFactor: number; // 1.2 - 1.5
+}
+
+export const COMMERCIAL_PERU_KNOBS: SizingKnobs = {
+  preset: 'COMMERCIAL_PERU',
+  useWorstMonthHsp: false,
+  pr: 0.82,
+  coveragePct: 100,
+  nightSharePct: 35,
+  backupNights: 0.8,
+  dodPct: 90,
+  includeInverterIdle: false,
+  pumpOversizeFactor: 1.25,
+};
+
+export const STRICT_ENGINEERING_KNOBS: SizingKnobs = {
+  preset: 'STRICT_ENGINEERING',
+  useWorstMonthHsp: true,
+  pr: 0.72,
+  coveragePct: 100,
+  nightSharePct: 45,
+  backupNights: 1.2,
+  dodPct: 80,
+  includeInverterIdle: true,
+  pumpOversizeFactor: 1.4,
+};
 
 export interface SizingProposal {
   id: 'P1' | 'P2';
@@ -52,8 +98,10 @@ function round2(n: number): number {
 }
 
 /**
- * Motor de dimensionamiento y cotización 100% offline-first.
- * Soporta HÍBRIDO (2 prioridades), AISLADO (LiFePO4/GEL/AGM) y BOMBEO SOLAR (hidráulico o bomba existente).
+ * Motor Dual-Mode (Comercial Perú vs. Ingeniería Estricta) 100% offline-first.
+ * Regla comercial:
+ *  - Con Instalación (LLAVE_EN_MANO): equipos a precio de proveedor (0% margen); ganancia en instalación.
+ *  - Solo Equipos (SOLO_EQUIPOS): se aplica utilidad por categoría.
  */
 export function calculateSolarProposals(
   visit: OfflineVisit,
@@ -68,6 +116,7 @@ export function calculateSolarProposals(
     customTransportPen?: number | null;
     includeCneSafetyKit?: boolean;
     roundStepPen?: 0 | 1 | 5;
+    knobs?: SizingKnobs;
   },
 ): SizingProposal[] {
   const {
@@ -77,9 +126,12 @@ export function calculateSolarProposals(
     categoryMargins,
     discountPct = 0,
     includeCneSafetyKit = false,
-    roundStepPen = 1,
+    roundStepPen = 0,
+    knobs = COMMERCIAL_PERU_KNOBS,
   } = opts;
+
   const zoneProfile = getPeruZoneProfile(visit.department, visit.altitudeM);
+  const loc = PERU_LOCATIONS.find((l) => l.district === visit.district) ?? PERU_LOCATIONS[0];
 
   const enrichedCatalog = catalog.map((c) => {
     const inferred = inferSpecsFromName(c.category, c.name, c.specs);
@@ -89,6 +141,7 @@ export function calculateSolarProposals(
   const panel = enrichedCatalog.find((c) => c.category === 'PV_MODULE') ?? enrichedCatalog[0];
   const panelW = Number(panel?.specs.pmaxW ?? 620);
   const panelVoc = Number(panel?.specs.vocV ?? 49.5);
+  const panelVmp = Number(panel?.specs.vmpV ?? 41.8);
   const panelIsc = Number(panel?.specs.iscA ?? 15.8);
   const panelArea = Number(panel?.specs.areaM2 ?? 2.7);
 
@@ -128,27 +181,30 @@ export function calculateSolarProposals(
   const loadTotalDayKwh = loadDayKwh + loadNightKwh;
   const peakSurgeW = simPowerW + maxSurgeDeltaW;
 
-  const dailyDemandKwh =
+  const idleDrawKwh = knobs.includeInverterIdle ? 1.2 : 0; // ~50W × 24h standby
+  const baseDailyKwh =
     visit.systemType === 'OFF_GRID'
       ? Math.max(loadTotalDayKwh, avgMonthlyKwhFromBill / 30, 3)
       : Math.max(avgMonthlyKwhFromBill / 30, loadTotalDayKwh, 8);
+  const dailyDemandKwh = baseDailyKwh + idleDrawKwh;
 
-  // Si se dimensiona desde recibo y el cuadro de cargas es solo parcial, usar perfil residencial estándar (35% noche)
-  const billDominates = avgMonthlyKwhFromBill > 0 && avgMonthlyKwhFromBill / 30 > loadTotalDayKwh * 1.4;
-  const nightShare = !billDominates && loadTotalDayKwh > 0 ? loadNightKwh / loadTotalDayKwh : 0.35;
-  const pr = visit.systemType === 'OFF_GRID' ? 0.76 : 0.80;
-  const hsp = Math.max(visit.hsp || 5.2, 3.0);
+  const nightShare = knobs.nightSharePct / 100;
+  const pr = Math.min(0.88, Math.max(0.65, knobs.pr));
+  const hsp = knobs.useWorstMonthHsp
+    ? Math.max(loc.hspWorst || visit.hsp * 0.82, 2.8)
+    : Math.max(visit.hsp || loc.hspAnnual || 5.45, 3.0);
+
   const currentBillPen =
     visit.avgMonthlyBillPen > 0
       ? visit.avgMonthlyBillPen
-      : round2(dailyDemandKwh * 30 * (visit.tariffPenKwh || 0.85));
+      : round2(baseDailyKwh * 30 * (visit.tariffPenKwh || 0.87));
 
   const makeProposal = (
     id: 'P1' | 'P2',
     title: string,
     subtitle: string,
     badge: string,
-    coverage: number,
+    coverageMult: number,
     batteryScale: number,
   ): SizingProposal => {
     const checks: SizingProposal['checks'] = [];
@@ -167,25 +223,37 @@ export function calculateSolarProposals(
     const chosenInverter =
       visit.systemType === 'OFF_GRID' ? offInverter : id === 'P1' ? stdInverter : premInverter;
     const chosenBat = visit.batteryChem === 'LIFEPO4' ? lfpBat : gelBat;
+    const effectiveCoverage = (knobs.coveragePct / 100) * coverageMult;
 
     if (visit.systemType === 'PUMPING') {
+      const targetBusV = visit.existingPumpVoltage === '380V_TRI' ? 540 : 310;
+      const vmpHot = panelVmp * 0.864; // 65°C cell
+      const minSeriesForBus = Math.ceil(targetBusV / vmpHot);
+
       if (visit.pumpingMode === 'EXISTING_PUMP') {
         const pumpKw = visit.existingPumpHp * 0.7457;
         const isMono = visit.existingPumpVoltage === '220V_MONO';
         const vfdKw = Math.ceil(pumpKw * (isMono ? 1.5 : 1.15) * 10) / 10;
-        pvKwp = round2(pumpKw * (id === 'P1' ? 1.35 : 1.6));
+        const oversize = knobs.pumpOversizeFactor * (id === 'P1' ? 1.0 : 1.15);
+        pvKwp = round2(pumpKw * oversize);
         panelCount = Math.max(2, Math.ceil((pvKwp * 1000) / panelW));
         pvKwp = round2((panelCount * panelW) / 1000);
         inverterKw = vfdKw;
         inverterLabel = vfdItem?.name ?? `Variador Solar ${vfdKw} kW`;
         vfdLabel = `${vfdKw} kW (${visit.existingPumpVoltage.replace('_', ' ')})`;
         pumpLabel = `Bomba existente ${visit.existingPumpHp} HP (${round2(pumpKw)} kW)`;
-        checks.push({
-          level: isMono ? 'warn' : 'ok',
-          message: isMono
-            ? `Bomba existente monofásica ${visit.existingPumpHp} HP: variador solar sobredimensionado a ${vfdKw} kW.`
-            : `Bomba existente trifásica ${visit.existingPumpHp} HP: variador solar ${vfdKw} kW verificado.`,
-        });
+
+        if (panelCount < minSeriesForBus) {
+          checks.push({
+            level: 'fail',
+            message: `Bus DC Variador (${visit.existingPumpVoltage === '380V_TRI' ? '380V → 540V DC' : '220V → 310V DC'}): con ${panelCount} paneles no alcanzas el voltaje mínimo para llegar a 60 Hz. Requiere ≥ ${minSeriesForBus} paneles en serie o variador con módulo Boost.`,
+          });
+        } else {
+          checks.push({
+            level: 'ok',
+            message: `Bus DC Variador verificado: ${panelCount} paneles en serie entregan ~${Math.round(panelCount * vmpHot)} Vmp en calor (≥ ${targetBusV} V requeridos).`,
+          });
+        }
       } else {
         const qPeakM3h = visit.dailyVolumeM3 / hsp;
         const qM3s = qPeakM3h / 3600;
@@ -195,7 +263,7 @@ export function calculateSolarProposals(
         tdhM = round2(staticH + frictionM);
         dailyVolumeM3 = visit.dailyVolumeM3;
         const hydKwh = 0.002725 * visit.dailyVolumeM3 * tdhM;
-        const reqPv = (hydKwh / (0.45 * hsp * 0.8)) * (id === 'P1' ? 1.0 : 1.2);
+        const reqPv = (hydKwh / (0.45 * hsp * pr)) * (id === 'P1' ? 1.0 : 1.2);
         panelCount = Math.max(2, Math.ceil((reqPv * 1000) / panelW));
         pvKwp = round2((panelCount * panelW) / 1000);
         inverterKw = round2(Math.max(pvKwp * 0.85, 1.5));
@@ -204,18 +272,19 @@ export function calculateSolarProposals(
         pumpLabel = pumpItem?.name ?? `Bomba Sumergible Solar para TDH ${tdhM} m`;
         checks.push({
           level: 'ok',
-          message: `TDH calculado: ${tdhM} m (estática ${round2(staticH)} m + fricción ${round2(frictionM)} m) para ${visit.dailyVolumeM3} m³/día.`,
+          message: `TDH: ${tdhM} m (estática ${round2(staticH)} m + fricción ${round2(frictionM)} m) para ${visit.dailyVolumeM3} m³/día.`,
         });
       }
     } else if (visit.systemType === 'OFF_GRID') {
-      const targetKwh = dailyDemandKwh * coverage;
+      const targetKwh = dailyDemandKwh * effectiveCoverage;
       const reqPv = targetKwh / (hsp * pr);
       panelCount = Math.max(2, Math.ceil((reqPv * 1000) / panelW));
       pvKwp = round2((panelCount * panelW) / 1000);
       inverterKw = Math.max(Number(chosenInverter?.specs.ratedKw ?? 5), Math.ceil((simPowerW * 1.25) / 1000));
       inverterLabel = chosenInverter?.name ?? `Inversor Cargador ${inverterKw} kW ${visit.systemVoltage}V`;
-      const dod = visit.batteryChem === 'LIFEPO4' ? 0.85 : 0.5;
-      const usefulKwh = (targetKwh * visit.autonomyDays * batteryScale) / 0.92;
+      const dod = visit.batteryChem === 'LIFEPO4' ? knobs.dodPct / 100 : Math.min(0.5, knobs.dodPct / 100);
+      const peukertFactor = visit.batteryChem === 'LIFEPO4' ? 1.0 : 0.85;
+      const usefulKwh = (targetKwh * visit.autonomyDays * batteryScale) / (0.92 * peukertFactor);
       const nominalKwh = usefulKwh / dod;
       const unitKwh = Number(chosenBat?.specs.kwh ?? 5.12);
       const minSeries = visit.batteryChem === 'LIFEPO4' ? 1 : Math.max(1, visit.systemVoltage / 12);
@@ -224,25 +293,27 @@ export function calculateSolarProposals(
       batteryLabel = `${batteryCount}× ${chosenBat?.name ?? `${visit.batteryChem} ${unitKwh} kWh`}`;
       checks.push({
         level: peakSurgeW > inverterKw * 2000 ? 'warn' : 'ok',
-        message: `Pico de arranque motores: ${Math.round(peakSurgeW)} W vs inversor ${inverterKw * 1000} W (pico 2×).`,
+        message: `Pico arranque motores: ${Math.round(peakSurgeW)} W vs inversor ${inverterKw * 1000} W.`,
       });
     } else {
-      // HYBRID (Zero-export) or ON_GRID
-      const effectiveKwh = dailyDemandKwh * coverage;
+      // HYBRID (Zero-export / SBU) or ON_GRID
+      const effectiveKwh = dailyDemandKwh * effectiveCoverage;
       const reqPv = effectiveKwh / (hsp * pr);
       panelCount = Math.max(2, Math.ceil((reqPv * 1000) / panelW));
       pvKwp = round2((panelCount * panelW) / 1000);
       inverterKw = Number(chosenInverter?.specs.ratedKw ?? 6);
-      inverterLabel = chosenInverter?.name ?? `Inversor Híbrido ${inverterKw} kW Inyección Cero`;
+      inverterLabel = chosenInverter?.name ?? `Inversor ${inverterKw} kW`;
       const unitKwh = Number(chosenBat?.specs.kwh ?? 5.12);
+      const dod = knobs.dodPct / 100;
+
       if (visit.systemType === 'HYBRID') {
         const batNeed =
           visit.hybridPriority === 'SOLAR_BATTERY_THEN_GRID'
-            ? (dailyDemandKwh * nightShare * coverage) / 0.85
-            : Math.max(unitKwh, (dailyDemandKwh * nightShare * 0.5) / 0.85);
-        // Con respaldo de red, Propuesta 1 evita sobredimensionar innecesariamente (redondeo al entero más cercano)
+            ? (dailyDemandKwh * nightShare * knobs.backupNights * effectiveCoverage) / (dod * 0.92)
+            : Math.max(unitKwh * 0.8, (dailyDemandKwh * nightShare * 0.5) / (dod * 0.92));
+
         batteryCount =
-          id === 'P1'
+          id === 'P1' && knobs.preset === 'COMMERCIAL_PERU'
             ? Math.max(1, Math.round((batNeed * batteryScale) / unitKwh))
             : Math.max(1, Math.ceil((batNeed * batteryScale) / unitKwh));
         batteryKwh = round2(batteryCount * unitKwh);
@@ -251,13 +322,12 @@ export function calculateSolarProposals(
           level: 'ok',
           message:
             visit.hybridPriority === 'SOLAR_BATTERY_THEN_GRID'
-              ? 'Prioridad SBU: Día paneles → Noche baterías → Red eléctrica solo si falta (sin retorno a red).'
-              : 'Prioridad SUB + Backup: Día paneles → Noche red eléctrica + respaldo automático UPS <10ms con baterías.',
+              ? 'Prioridad SBU: Día paneles → Noche baterías → Red solo si falta.'
+              : 'Prioridad SUB + Backup: Día paneles → Noche red + respaldo UPS <10ms.',
         });
       }
     }
 
-    // Verificación de área de techo
     const neededArea = round2(panelCount * panelArea * 1.1);
     if (visit.availableAreaM2 > 0 && neededArea > visit.availableAreaM2) {
       checks.push({
@@ -265,33 +335,28 @@ export function calculateSolarProposals(
         message: `Área requerida (${neededArea} m²) supera área disponible (${visit.availableAreaM2} m²).`,
       });
     } else {
-      checks.push({ level: 'ok', message: `Área requerida: ${neededArea} m² (${panelCount} paneles de ${panelW} W).` });
+      checks.push({ level: 'ok', message: `Área requerida: ${neededArea} m² (${panelCount} paneles ${panelW} W).` });
     }
 
-    // Alertas climáticas/normativas por zona del Perú (Costa Norte / Sierra / Selva)
     for (const za of zoneProfile.alerts) {
       checks.push(za);
     }
-    if (panel?.specs.specStatus === 'ESTIMATED' || chosenInverter?.specs.specStatus === 'ESTIMATED') {
-      checks.push({
-        level: 'warn',
-        message: 'Se usaron valores típicos estimados en ficha de panel/inversor: confirmar Voc y rango MPPT antes de instalar.',
-      });
-    }
 
-    // Strings y conductores (para plano eléctrico)
-    const maxVocInv = Number(chosenInverter?.specs.maxVocV ?? 480);
+    // Strings y conductores
+    const maxVocInv = Number(chosenInverter?.specs.maxVocV ?? 450);
     const maxSeries = Math.max(1, Math.floor((maxVocInv * 0.92) / (panelVoc * 1.08)));
     const stringsParallel = panelCount > maxSeries ? Math.ceil(panelCount / maxSeries) : 1;
     const stringsSeries = Math.ceil(panelCount / stringsParallel);
     const dcBreakerA = Math.ceil((panelIsc * 1.25 * stringsParallel) / 5) * 5;
     const acCurrentA = (inverterKw * 1000) / (visit.gridVoltage === '380V_TRI' ? 658 : 220);
     const acBreakerA = Math.max(16, Math.ceil((acCurrentA * 1.25) / 5) * 5);
-    const dcCableMm2 = visit.distancePanelsToInverterM > 25 ? 10 : 6;
+    const dcCableMm2 = visit.distancePanelsToInverterM > 25 ? 6 : 4;
     const acCableMm2 = acBreakerA > 40 ? 10 : acBreakerA > 25 ? 6 : 4;
     const batteryCableMm2 = inverterKw >= 5 ? 35 : 25;
 
-    // Armar lista de materiales valorizada desde el catálogo
+    // REGLA DE NEGOCIO:
+    // - Con Instalación (LLAVE_EN_MANO): equipos a precio de proveedor (marginPct = 0%), ganancia va en instalación.
+    // - Solo Equipos (SOLO_EQUIPOS): se aplica utilidad por categoría.
     const items: SavedQuote['items'] = [];
     const pushItem = (
       catItem: CatalogItem | undefined,
@@ -303,7 +368,9 @@ export function calculateSolarProposals(
       if (qty <= 0) return;
       const costPen = catItem ? costInPenNet(catItem, penPerUsd) : fallbackCostPen;
       const marginPct =
-        categoryMargins?.[cat] ?? globalMarginOverridePct ?? catItem?.marginPct ?? 25;
+        mode === 'LLAVE_EN_MANO'
+          ? 0
+          : (categoryMargins?.[cat] ?? globalMarginOverridePct ?? catItem?.marginPct ?? 24);
       const unitPricePen = round2(costPen * (1 + marginPct / 100));
       items.push({
         id: `${id}-${cat}-${items.length}`,
@@ -320,22 +387,23 @@ export function calculateSolarProposals(
       });
     };
 
-    pushItem(panel, `Panel Solar ${panelW}W`, 'PV_MODULE', panelCount, 360);
+    pushItem(panel, `Panel Solar ${panelW}W`, 'PV_MODULE', panelCount, 364.41);
     if (visit.systemType === 'PUMPING') {
       pushItem(vfdItem, inverterLabel, 'PUMP_VFD', 1, 1300);
       if (visit.pumpingMode === 'HYDRAULIC') {
         pushItem(pumpItem, pumpLabel ?? 'Electrobomba Solar', 'PUMP', 1, 1800);
       }
     } else {
-      pushItem(chosenInverter, inverterLabel, 'INVERTER', 1, 4200);
+      pushItem(chosenInverter, inverterLabel, 'INVERTER', 1, 1483.05);
     }
     if (batteryCount > 0) {
-      pushItem(chosenBat, batteryLabel, 'BATTERY', batteryCount, 3600);
+      pushItem(chosenBat, batteryLabel, 'BATTERY', batteryCount, 2872.88);
     }
-    pushItem(structItem, 'Estructura Aluminio Anodizado', 'STRUCTURE', panelCount, 85);
-    const cableMeters = Math.max(20, Math.round((visit.distancePanelsToInverterM || 15) * 2.2 * stringsParallel));
-    pushItem(cableItem, `Cable Solar PV1-F ${dcCableMm2} mm²`, 'CABLE', cableMeters, 5.5);
-    pushItem(protItem, 'Tablero Protecciones DC-AC Armado', 'PROTECTION', 1, 227);
+    pushItem(structItem, 'Estructura PISAQ Regulable', 'STRUCTURE', panelCount, 129.94);
+    // 16m rojo + 16m negro = 32m para distancia estándar 15m (idéntico a cotización Eco Solar Perú)
+    const cableMeters = Math.max(20, Math.round((visit.distancePanelsToInverterM || 15) * 2 + 2) * stringsParallel);
+    pushItem(cableItem, `Cable Solar 12AWG ${dcCableMm2}mm²`, 'CABLE', cableMeters, 5.93);
+    pushItem(protItem, 'Tablero DC-AC Armado', 'PROTECTION', 1, 192.37);
     if (includeCneSafetyKit) {
       pushItem(
         undefined,
@@ -349,8 +417,8 @@ export function calculateSolarProposals(
     const equipSubtotal = items.reduce((acc, it) => acc + it.totalPen, 0);
     const equipCost = items.reduce((acc, it) => acc + it.costPen * it.qty, 0);
 
-    // Mano de obra / instalación + traslado (0 si es SOLO_EQUIPOS)
-    const suggestedInstall = round2(Math.max(950, pvKwp * 520 + (batteryCount > 0 ? 350 : 0)));
+    // En LLAVE_EN_MANO, tu utilidad principal está en la partida de Instalación (editable en vivo)
+    const suggestedInstall = round2(Math.max(1500, pvKwp * 550 + (batteryCount > 0 ? 450 : 0)));
     const suggestedTransport = round2(180 + (visit.distanceKmFromBase || 15) * 4.5);
 
     const installCostPen = mode === 'SOLO_EQUIPOS' ? 0 : (opts.customInstallPen ?? suggestedInstall);
@@ -363,15 +431,15 @@ export function calculateSolarProposals(
     const totalPen = roundStepPen > 0 ? Math.ceil(rawTotal / roundStepPen) * roundStepPen : rawTotal;
     const subtotalPen = round2(totalPen / 1.18);
     const igvPen = round2(totalPen - subtotalPen);
-    const internalCostPen = round2(equipCost + (mode === 'SOLO_EQUIPOS' ? 0 : (installCostPen + transportCostPen) * 0.55));
+    // Costo operativo interno estimado de cuadrilla+movilidad (~35% de la partida instalación/traslado)
+    const internalCostPen = round2(equipCost + (mode === 'SOLO_EQUIPOS' ? 0 : (installCostPen + transportCostPen) * 0.35));
 
-    // Producción y ahorro (descontando cargos fijos inevitables de ENSA/distribuidora ≈ S/ 28/mes)
-    const dailyKwhMin = round2(pvKwp * (hsp * 0.85) * pr);
-    const dailyKwhMax = round2(pvKwp * (hsp * 1.12) * pr);
+    const dailyKwhMin = round2(pvKwp * (loc.hspWorst || hsp * 0.84) * pr);
+    const dailyKwhMax = round2(pvKwp * (loc.hspAnnual * 1.08 || hsp * 1.08) * pr);
     const avgGenMonth = ((dailyKwhMin + dailyKwhMax) / 2) * 30;
     const fixedGridChargesPen = 28;
     const avoidableBillPen = Math.max(0, currentBillPen - fixedGridChargesPen);
-    const usableMonth = Math.min(avgGenMonth, dailyDemandKwh * 30 * (visit.systemType === 'HYBRID' ? 0.92 : 0.72));
+    const usableMonth = Math.min(avgGenMonth, baseDailyKwh * 30 * (visit.systemType === 'HYBRID' ? 0.92 : 0.72));
     const marginalTariff = Math.max(0.75, (visit.tariffPenKwh || 0.87) * 0.93);
     const monthlySavingsPen =
       visit.systemType === 'PUMPING'
@@ -424,12 +492,28 @@ export function calculateSolarProposals(
   if (visit.systemType === 'PUMPING') {
     return [
       makeProposal('P1', 'Propuesta 1 — Óptima', 'Dimensionada al requerimiento actual', 'Recomendada', 1.0, 1.0),
-      makeProposal('P2', 'Propuesta 2 — Alta Autonomía Solar', '+20% potencia FV para días nublados y mayor caudal', 'Premium', 1.2, 1.0),
+      makeProposal('P2', 'Propuesta 2 — Alta Autonomía Solar', '+20% potencia FV para días nublados', 'Premium', 1.2, 1.0),
     ];
   }
 
   return [
-    makeProposal('P1', 'Propuesta 1 — Recomendada', 'Equilibrio óptimo entre inversión y ahorro', 'Híbrida Recomendada', 1.0, 1.0),
-    makeProposal('P2', 'Propuesta 2 — Máxima Autonomía', 'Mayor respaldo y cobertura energética día/noche', 'Máximo Respaldo', 1.25, 1.6),
+    makeProposal(
+      'P1',
+      knobs.preset === 'STRICT_ENGINEERING' ? 'Propuesta 1 — Ingeniería Estricta' : 'Propuesta 1 — Comercial Recomendada',
+      knobs.preset === 'STRICT_ENGINEERING'
+        ? 'Dimensionada para el peor mes (invierno) + standby'
+        : 'Calibrada a estándar de proveedores Perú (equilibrio costo/ahorro)',
+      knobs.preset === 'STRICT_ENGINEERING' ? 'Ingeniería CNE' : 'Híbrida Recomendada',
+      1.0,
+      1.0,
+    ),
+    makeProposal(
+      'P2',
+      'Propuesta 2 — Máxima Autonomía (Premium)',
+      'Inversor Híbrido Inyección Cero CT + mayor banco de baterías',
+      'Máximo Respaldo',
+      1.2,
+      1.6,
+    ),
   ];
 }
