@@ -16,6 +16,7 @@ import {
   Plus,
   Truck,
   RotateCcw,
+  Share2,
 } from 'lucide-react';
 import {
   CATEGORY_LABELS,
@@ -37,6 +38,9 @@ import { calculateSolarProposals, costInPenNet } from '@/lib/solar/calculator';
 import { QuotePresentation916 } from '@/components/presentation/QuotePresentation916';
 import { ElectricalSchematic } from '@/components/schematic/ElectricalSchematic';
 import { downloadQuotePdf, downloadSupplierOrderPdf } from '@/lib/pdf/quotePdf';
+import { evaluateStringGuardrails } from '@/lib/solar/stringGuardrails';
+import { StringGuardrailsCard } from '@/components/solar/StringGuardrailsCard';
+import { calculatePeakShaving, PERU_TARIFFS, type PeruTariffCode } from '@/lib/solar/peruTariffs';
 import { useAppRole } from '@/components/AppShell';
 import { PERU_LOCATIONS } from '@/lib/solar/peruLocations';
 
@@ -112,6 +116,7 @@ function DimensionadorContent() {
   const [customTransport, setCustomTransport] = useState<string>('');
   const [includeCneSafetyKit, setIncludeCneSafetyKit] = useState(false);
   const [roundStepPen, setRoundStepPen] = useState<0 | 1 | 5>(1);
+  const [tariffCode, setTariffCode] = useState<PeruTariffCode>('BT5B');
   const [savedNotice, setSavedNotice] = useState('');
 
   // Editable BOM Overrides (allows swapping equipment, changing qty/meters, adding/deleting rows!)
@@ -166,6 +171,71 @@ function DimensionadorContent() {
 
   // Reset manual edits when switching proposal
   const activeItems = editedItems ?? baseActive?.items ?? [];
+
+  // Live Victron-style string & cold-Voc guardrails reacting to any BOM edit
+  const liveGuardrails = useMemo(() => {
+    const panelRow = activeItems.find((i) => i.category === 'PV_MODULE');
+    const invRow = activeItems.find((i) => i.category === 'INVERTER' || i.category === 'PUMP_VFD');
+    const panelCat = catalog.find((c) => c.id === panelRow?.catalogId) ?? catalog.find((c) => c.category === 'PV_MODULE');
+    const invCat = catalog.find((c) => c.id === invRow?.catalogId) ?? catalog.find((c) => c.category === 'INVERTER');
+    const loc = PERU_LOCATIONS.find((l) => l.district === visit.district) ?? PERU_LOCATIONS[0];
+    return evaluateStringGuardrails({
+      panelCount: Math.max(1, Math.round(panelRow?.qty ?? baseActive?.panelCount ?? 6)),
+      panelWatts: Number(panelCat?.specs.pmaxW ?? baseActive?.panelWatts ?? 620),
+      panelVocV: Number(panelCat?.specs.vocV ?? 49.5),
+      panelVmpV: Number(panelCat?.specs.vmpV ?? 41.8),
+      panelIscA: Number(panelCat?.specs.iscA ?? 15.8),
+      inverterKw: Number(invCat?.specs.ratedKw ?? baseActive?.inverterKw ?? 6),
+      inverterMaxVocV: Number(invCat?.specs.maxVocV ?? 450),
+      inverterMpptMinV: Number(invCat?.specs.mpptVmin ?? 120),
+      inverterMpptMaxV: Number(invCat?.specs.mpptVmax ?? 430),
+      inverterMpptMaxA: Number(invCat?.specs.mpptMaxA ?? 22),
+      mpptCount: Number(invCat?.specs.mpptCount ?? 1),
+      siteTMinC: visit.altitudeM >= 3000 ? -8 : visit.altitudeM >= 2000 ? 0 : loc.tMinC,
+    });
+  }, [activeItems, catalog, visit.district, visit.altitudeM, baseActive]);
+
+  const peakShaving = useMemo(
+    () => calculatePeakShaving(tariffCode, baseActive?.batteryKwh ?? 0, baseActive?.inverterKw ?? 6),
+    [tariffCode, baseActive],
+  );
+
+  function shareInteractiveProposal() {
+    const payload = {
+      company: company.companyName,
+      companyPhone: company.phone,
+      clientName: visit.clientName,
+      location: `${visit.district}, ${visit.department}`,
+      penPerUsd,
+      tariffLabel: PERU_TARIFFS[tariffCode].label,
+      options: proposals.map((p, idx) => ({
+        title: p.title,
+        badge: p.badge,
+        pvKwp: p.pvKwp,
+        panelCount: p.panelCount,
+        panelWatts: p.panelWatts,
+        inverterLabel: p.inverterLabel,
+        batteryKwh: p.batteryKwh,
+        batteryLabel: p.batteryLabel,
+        dailyKwhMin: p.dailyKwhMin,
+        dailyKwhMax: p.dailyKwhMax,
+        monthlySavingsPen: Math.round(p.monthlySavingsPen + peakShaving.totalMonthlyPeakShavingPen),
+        currentBillPen: p.currentBillPen,
+        newBillPen: p.estimatedNewBillPen,
+        totalPen: idx === selectedIdx ? liveTotals.totalPen : p.totalPen,
+        paybackYears: p.paybackYears,
+      })),
+    };
+    const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))))
+      .replace(/\+/g, '-')
+      .replace(/\//g, '_')
+      .replace(/=+$/, '');
+    const url = `${window.location.origin}/propuesta?d=${encoded}`;
+    navigator.clipboard?.writeText(url).catch(() => {});
+    window.open(url, '_blank');
+    setSavedNotice('Enlace de Propuesta Web Interactiva (Sales Mode) copiado y abierto en nueva pestaña.');
+    setTimeout(() => setSavedNotice(''), 4000);
+  }
 
   // Recompute live totals from activeItems
   const liveTotals = useMemo(() => {
@@ -430,6 +500,13 @@ function DimensionadorContent() {
           <h1 className="font-display text-2xl font-extrabold text-white">{visit.clientName}</h1>
         </div>
         <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={shareInteractiveProposal}
+            className="rounded-xl bg-violet-500/20 hover:bg-violet-500/30 border border-violet-400/40 px-3.5 py-2 text-xs font-bold text-violet-200 inline-flex items-center gap-1.5"
+          >
+            <Share2 className="h-4 w-4" /> Propuesta Web (Sales Mode)
+          </button>
           {canSeeCosts && (
             <button
               type="button"
@@ -490,6 +567,16 @@ function DimensionadorContent() {
               <option value={1}>Redondeo S/ 1</option>
               <option value={5}>Redondeo S/ 5</option>
               <option value={0}>Exacto</option>
+            </select>
+            <select
+              aria-label="Tarifa eléctrica Perú"
+              value={tariffCode}
+              onChange={(e) => setTariffCode(e.target.value as PeruTariffCode)}
+              className="rounded-xl bg-slate-900 border border-sky-500/40 px-2.5 py-2 text-xs font-semibold text-sky-300"
+            >
+              {Object.values(PERU_TARIFFS).map((t) => (
+                <option key={t.code} value={t.code}>{t.code} ({t.peakDemandPenKwMonth > 0 ? 'con HP' : 'Resid.'})</option>
+              ))}
             </select>
           </div>
 
@@ -631,6 +718,31 @@ function DimensionadorContent() {
               );
             })}
           </div>
+
+          {/* Peak-Shaving Banner for Commercial/Industrial Tariffs (BT4 / MT3 / MT2) */}
+          {peakShaving.totalMonthlyPeakShavingPen > 0 && (
+            <div className="rounded-2xl bg-gradient-to-r from-sky-500/15 to-emerald-500/15 border border-sky-400/35 p-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="text-xs font-bold text-sky-300 uppercase tracking-wider">
+                  Simulación Peak-Shaving ({peakShaving.tariff.code} · Hora Punta 18:00–23:00)
+                </p>
+                <p className="text-xs text-slate-300 mt-0.5">
+                  Recorte de potencia con baterías: <strong>{peakShaving.shavableKw} kW</strong> → Ahorro potencia{' '}
+                  <strong>S/ {peakShaving.monthlyDemandSavingsPen}/mes</strong> + arbitraje HP/HFP{' '}
+                  <strong>S/ {peakShaving.monthlyEnergyShiftSavingsPen}/mes</strong>.
+                </p>
+              </div>
+              <div className="text-right">
+                <p className="text-[10px] text-slate-400">Ahorro Extra Peak-Shaving</p>
+                <p className="font-display text-lg font-black text-[#A3FF12]">
+                  +S/ {peakShaving.totalMonthlyPeakShavingPen}/mes
+                </p>
+              </div>
+            </div>
+          )}
+
+          {/* Live Victron-style String & Cold-Voc Electrical Guardrails */}
+          <StringGuardrailsCard result={liveGuardrails} />
 
           {/* EDITABLE BOM TABLE */}
           <div className="solar-card p-5 space-y-4">

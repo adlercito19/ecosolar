@@ -46,6 +46,7 @@ const PRIMARY_NAV = [
   { href: '/catalogo', label: 'Catálogo', icon: Package },
   { href: '/cotizaciones', label: 'Cotizaciones', icon: FileText },
   { href: '/clientes', label: 'Clientes', icon: Users },
+  { href: '/garantias', label: 'Obras y Garantías', icon: ShieldCheck },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -75,6 +76,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const canSeeCosts = role === 'ADMIN' || role === 'INGENIERO';
   const supabaseReady = isSupabaseConfigured();
+
+  // Client-facing public Sales Mode proposal: clean full-screen without internal sidebar
+  if (pathname?.startsWith('/propuesta')) {
+    return (
+      <RoleContext.Provider value={{ role, setRole, canSeeCosts: false, isOnline }}>
+        {children}
+      </RoleContext.Provider>
+    );
+  }
 
   return (
     <RoleContext.Provider value={{ role, setRole, canSeeCosts, isOnline }}>

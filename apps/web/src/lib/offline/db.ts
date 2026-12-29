@@ -265,6 +265,29 @@ export interface SavedQuote {
   createdAt: string;
 }
 
+export interface InstallationRecord {
+  id: string;
+  quoteCode: string;
+  clientName: string;
+  clientPhone: string;
+  location: string;
+  zone: 'COSTA_NORTE' | 'COSTA_CENTRO_SUR' | 'SIERRA' | 'SELVA';
+  systemSummary: string;
+  installDate: string;
+  receivedFromSupplier: boolean;
+  inverterSerial: string;
+  batterySerials: string;
+  panelBatchSerial: string;
+  warrantyPanelsUntil: string;
+  warrantyInverterUntil: string;
+  warrantyBatteryUntil: string;
+  cleaningIntervalDays: number;
+  nextMaintenanceDate: string;
+  notes: string;
+  status: 'PEDIDO_PROVEEDOR' | 'EN_OBRA' | 'INSTALADO_ACTIVO';
+  updatedAt: string;
+}
+
 class EcoSolarOfflineDB extends Dexie {
   visits!: Table<OfflineVisit, string>;
   photos!: Table<VisitPhoto, string>;
@@ -273,6 +296,7 @@ class EcoSolarOfflineDB extends Dexie {
   clients!: Table<ClientRecord, string>;
   suppliers!: Table<SupplierRecord, string>;
   companyProfile!: Table<CompanyProfile, string>;
+  installations!: Table<InstallationRecord, string>;
 
   constructor() {
     super('EcoSolarOfflineDB');
@@ -290,6 +314,16 @@ class EcoSolarOfflineDB extends Dexie {
       clients: 'id, name, docNumber, district, updatedAt',
       suppliers: 'id, name, ruc, createdAt',
       companyProfile: 'id',
+    });
+    this.version(3).stores({
+      visits: 'id, clientName, systemType, status, synced, updatedAt',
+      photos: 'id, visitId, synced',
+      catalog: 'id, supplier, category, name, updatedAt',
+      quotes: 'id, code, visitId, clientName, mode, status, createdAt',
+      clients: 'id, name, docNumber, district, updatedAt',
+      suppliers: 'id, name, ruc, createdAt',
+      companyProfile: 'id',
+      installations: 'id, quoteCode, clientName, status, nextMaintenanceDate',
     });
   }
 }

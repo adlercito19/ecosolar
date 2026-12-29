@@ -24,6 +24,8 @@ import {
   type VisitPhoto,
 } from '@/lib/offline/db';
 import { findNearestLocation, LOAD_PRESETS, PERU_LOCATIONS } from '@/lib/solar/peruLocations';
+import { parsePeruvianReceiptText, PERU_TARIFFS, type PeruTariffCode } from '@/lib/solar/peruTariffs';
+import { SatelliteRoofViewer } from '@/components/solar/SatelliteRoofViewer';
 
 function createInitialVisit(): OfflineVisit {
   const loc = PERU_LOCATIONS[0]; // Pimentel, Lambayeque
@@ -82,6 +84,9 @@ export default function VisitasPage() {
   const [photos, setPhotos] = useState<VisitPhoto[]>([]);
   const [gpsLoading, setGpsLoading] = useState(false);
   const [savedMsg, setSavedMsg] = useState('');
+  const [tariffCode, setTariffCode] = useState<PeruTariffCode>('BT5B');
+  const [showReceiptParser, setShowReceiptParser] = useState(false);
+  const [receiptRawText, setReceiptRawText] = useState('');
 
   useEffect(() => {
     offlineDb.visits.orderBy('updatedAt').reverse().toArray().then(setSavedVisits);
@@ -469,35 +474,98 @@ export default function VisitasPage() {
           <h2 className="font-display text-sm font-bold text-white uppercase tracking-wider">3. Consumo Eléctrico (Recibo + Cuadro de Cargas)</h2>
 
           {visit.systemType === 'HYBRID' && (
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pb-4 border-b border-slate-800">
-              <div>
-                <label className="text-xs text-slate-400 mb-1 block">Recibo Promedio (S/ mes)</label>
-                <input type="number" className="input-solar text-sm font-bold text-sky-300" value={visit.avgMonthlyBillPen} onChange={(e) => update('avgMonthlyBillPen', Number(e.target.value))} />
+            <div className="space-y-3 pb-4 border-b border-slate-800">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-xs text-slate-400">Tarifa Perú:</span>
+                  <select
+                    className="rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1 text-xs text-sky-300 font-semibold"
+                    value={tariffCode}
+                    onChange={(e) => {
+                      const code = e.target.value as PeruTariffCode;
+                      setTariffCode(code);
+                      update('tariffPenKwh', PERU_TARIFFS[code].energyOffPeakPenKwh);
+                    }}
+                  >
+                    {Object.values(PERU_TARIFFS).map((t) => (
+                      <option key={t.code} value={t.code}>{t.label}</option>
+                    ))}
+                  </select>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowReceiptParser((v) => !v)}
+                  className="rounded-lg bg-sky-500/15 border border-sky-500/40 px-3 py-1 text-xs font-semibold text-sky-300"
+                >
+                  {showReceiptParser ? 'Ocultar Lector de Recibo' : '⚡ Leer Recibo (ENSA / ENOSA / Luz del Sur)'}
+                </button>
               </div>
-              <div>
-                <label className="text-xs text-slate-400 mb-1 block">Tarifa (S/ kWh)</label>
-                <input type="number" step="0.01" className="input-solar text-sm" value={visit.tariffPenKwh} onChange={(e) => update('tariffPenKwh', Number(e.target.value))} />
-              </div>
-              <div>
-                <label className="text-xs text-slate-400 mb-1 block">Suministro Eléctrico</label>
-                <select className="input-solar text-sm" value={visit.gridVoltage} onChange={(e) => update('gridVoltage', e.target.value as OfflineVisit['gridVoltage'])}>
-                  <option value="220V_MONO">220V Monofásico</option>
-                  <option value="220V_TRI">220V Trifásico</option>
-                  <option value="380V_TRI">380V Trifásico</option>
-                </select>
-              </div>
-              <div>
-                <label className="text-xs text-slate-400 mb-1 block">Último mes (kWh)</label>
-                <input
-                  type="number"
-                  className="input-solar text-sm"
-                  value={visit.monthlyKwh[visit.monthlyKwh.length - 1] ?? 450}
-                  onChange={(e) => {
-                    const next = [...visit.monthlyKwh];
-                    next[next.length - 1] = Number(e.target.value);
-                    update('monthlyKwh', next);
-                  }}
-                />
+
+              {showReceiptParser && (
+                <div className="rounded-xl bg-slate-900/90 border border-sky-500/30 p-3 space-y-2">
+                  <p className="text-[11px] text-slate-300">
+                    Pega el texto copiado del recibo PDF/app (ej. &ldquo;ENSA BT5B Consumo 483 kWh TOTAL A PAGAR S/ 421.90&rdquo;):
+                  </p>
+                  <textarea
+                    rows={2}
+                    className="input-solar text-xs"
+                    placeholder="Pega aquí el texto del recibo eléctrico..."
+                    value={receiptRawText}
+                    onChange={(e) => setReceiptRawText(e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const parsed = parsePeruvianReceiptText(receiptRawText);
+                      if (parsed.distributor) update('distributor', parsed.distributor);
+                      if (parsed.tariffCode) setTariffCode(parsed.tariffCode);
+                      if (parsed.totalBillPen) update('avgMonthlyBillPen', parsed.totalBillPen);
+                      if (parsed.monthlyKwh) {
+                        const k = parsed.monthlyKwh;
+                        update('monthlyKwh', [k, k, k, k, k, k]);
+                      }
+                      setSavedMsg(
+                        `Recibo leído: ${parsed.distributor ?? 'Distribuidora'} · ${parsed.monthlyKwh ?? '—'} kWh · S/ ${parsed.totalBillPen ?? '—'}`,
+                      );
+                      setShowReceiptParser(false);
+                    }}
+                    className="btn-solar-lime text-xs py-1.5"
+                  >
+                    Aplicar Datos del Recibo
+                  </button>
+                </div>
+              )}
+
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div>
+                  <label className="text-xs text-slate-400 mb-1 block">Recibo Promedio (S/ mes)</label>
+                  <input type="number" className="input-solar text-sm font-bold text-sky-300" value={visit.avgMonthlyBillPen} onChange={(e) => update('avgMonthlyBillPen', Number(e.target.value))} />
+                </div>
+                <div>
+                  <label className="text-xs text-slate-400 mb-1 block">Tarifa (S/ kWh)</label>
+                  <input type="number" step="0.01" className="input-solar text-sm" value={visit.tariffPenKwh} onChange={(e) => update('tariffPenKwh', Number(e.target.value))} />
+                </div>
+                <div>
+                  <label className="text-xs text-slate-400 mb-1 block">Suministro Eléctrico</label>
+                  <select className="input-solar text-sm" value={visit.gridVoltage} onChange={(e) => update('gridVoltage', e.target.value as OfflineVisit['gridVoltage'])}>
+                    <option value="220V_MONO">220V Monofásico</option>
+                    <option value="220V_TRI">220V Trifásico</option>
+                    <option value="380V_TRI">380V Trifásico</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="text-xs text-slate-400 mb-1 block">Último mes (kWh)</label>
+                  <input
+                    type="number"
+                    className="input-solar text-sm"
+                    value={visit.monthlyKwh[visit.monthlyKwh.length - 1] ?? 450}
+                    onChange={(e) => {
+                      const next = [...visit.monthlyKwh];
+                      next[next.length - 1] = Number(e.target.value);
+                      update('monthlyKwh', next);
+                    }}
+                  />
+                </div>
               </div>
             </div>
           )}
@@ -639,6 +707,17 @@ export default function VisitasPage() {
             <input type="number" className="input-solar text-sm" value={visit.distanceKmFromBase} onChange={(e) => update('distanceKmFromBase', Number(e.target.value))} />
           </div>
         </div>
+
+        <SatelliteRoofViewer
+          latitude={visit.latitude}
+          longitude={visit.longitude}
+          locationLabel={`${visit.district}, ${visit.department}`}
+          onAreaCalculated={(areaM2, maxPanels) => {
+            update('availableAreaM2', areaM2);
+            setSavedMsg(`Área útil actualizada a ${areaM2} m² (caben hasta ${maxPanels} paneles 620W).`);
+            setTimeout(() => setSavedMsg(''), 3000);
+          }}
+        />
 
         <div>
           <label className="text-xs text-slate-400 mb-1 block">Notas técnicas de campo (sombras, acceso, tablero existente)</label>
