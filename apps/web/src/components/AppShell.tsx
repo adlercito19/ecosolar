@@ -41,11 +41,10 @@ export function useAppRole() {
 
 const PRIMARY_NAV = [
   { href: '/', label: 'Panel', icon: LayoutDashboard },
-  { href: '/visitas', label: 'Visitas (Offline)', icon: MapPin },
+  { href: '/clientes', label: 'Clientes', icon: Users },
   { href: '/dimensionador', label: 'Dimensionador', icon: Calculator },
   { href: '/catalogo', label: 'Catálogo', icon: Package },
   { href: '/cotizaciones', label: 'Cotizaciones', icon: FileText },
-  { href: '/clientes', label: 'Clientes', icon: Users },
   { href: '/garantias', label: 'Obras y Garantías', icon: ShieldCheck },
 ];
 

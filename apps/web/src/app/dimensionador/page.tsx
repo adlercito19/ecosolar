@@ -17,6 +17,7 @@ import {
   Truck,
   RotateCcw,
   Share2,
+  ClipboardList,
 } from 'lucide-react';
 import {
   CATEGORY_LABELS,
@@ -46,6 +47,7 @@ import { ElectricalSchematic } from '@/components/schematic/ElectricalSchematic'
 import { downloadQuotePdf, downloadSupplierOrderPdf } from '@/lib/pdf/quotePdf';
 import { evaluateStringGuardrails } from '@/lib/solar/stringGuardrails';
 import { StringGuardrailsCard } from '@/components/solar/StringGuardrailsCard';
+import { SupplierRfqCard } from '@/components/solar/SupplierRfqCard';
 import { calculatePeakShaving, PERU_TARIFFS, type PeruTariffCode } from '@/lib/solar/peruTariffs';
 import { useAppRole } from '@/components/AppShell';
 import { PERU_LOCATIONS } from '@/lib/solar/peruLocations';
@@ -108,7 +110,7 @@ function DimensionadorContent() {
   const [suppliers, setSuppliers] = useState<SupplierRecord[]>([]);
   const [company, setCompany] = useState<CompanyProfile>(DEFAULT_COMPANY_PROFILE);
 
-  const [tab, setTab] = useState<'QUOTE' | 'VIDEO' | 'SCHEMATIC'>('QUOTE');
+  const [tab, setTab] = useState<'QUOTE' | 'RFQ' | 'VIDEO' | 'SCHEMATIC'>('QUOTE');
   const [selectedIdx, setSelectedIdx] = useState(0);
 
   // Commercial & Per-Category Margin Controls
@@ -767,9 +769,12 @@ function DimensionadorContent() {
             </select>
           </div>
 
-          <div className="flex gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
+          <div className="flex flex-wrap gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
             <button type="button" onClick={() => setTab('QUOTE')} className={`rounded-lg px-3 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5 ${tab === 'QUOTE' ? 'bg-[#A3FF12] text-slate-950' : 'text-slate-300'}`}>
               <Calculator className="h-3.5 w-3.5" /> Cotización
+            </button>
+            <button type="button" onClick={() => setTab('RFQ')} className={`rounded-lg px-3 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5 ${tab === 'RFQ' ? 'bg-[#A3FF12] text-slate-950' : 'text-slate-300'}`}>
+              <ClipboardList className="h-3.5 w-3.5" /> Pedir a Proveedor (Sin Precios)
             </button>
             <button type="button" onClick={() => setTab('VIDEO')} className={`rounded-lg px-3 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5 ${tab === 'VIDEO' ? 'bg-[#A3FF12] text-slate-950' : 'text-slate-300'}`}>
               <PlayCircle className="h-3.5 w-3.5" /> Animación 9:16
@@ -1109,7 +1114,17 @@ function DimensionadorContent() {
         </div>
       )}
 
-      {/* TAB 2: ANIMATED 9:16 PRESENTATION */}
+      {/* TAB 2: SUPPLIER RFQ (WITHOUT PRICE DATABASE) */}
+      {tab === 'RFQ' && baseActive && (
+        <SupplierRfqCard
+          visit={visit}
+          proposal={baseActive}
+          company={company}
+          suppliers={suppliers}
+        />
+      )}
+
+      {/* TAB 3: ANIMATED 9:16 PRESENTATION */}
       {tab === 'VIDEO' && (
         <QuotePresentation916
           companyName={company.companyName}

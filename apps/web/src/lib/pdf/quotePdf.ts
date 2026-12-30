@@ -269,3 +269,89 @@ export async function downloadSupplierOrderPdf(params: {
   a.click();
   URL.revokeObjectURL(url);
 }
+
+/**
+ * Genera PDF de Requerimiento Técnico (RFQ) para enviar al proveedor SIN precios ni datos del cliente final.
+ */
+export async function downloadSupplierRfqPdf(params: {
+  rfqCode: string;
+  company: CompanyProfile;
+  location: string;
+  systemType: string;
+  specs: Array<{ label: string; value: string }>;
+  notes: string[];
+}): Promise<void> {
+  const doc = await PDFDocument.create();
+  const page = doc.addPage([595.28, 841.89]);
+  const { width, height } = page.getSize();
+  const font = await doc.embedFont(StandardFonts.Helvetica);
+  const bold = await doc.embedFont(StandardFonts.HelveticaBold);
+  const blue = rgb(0.05, 0.42, 0.72);
+  const dark = rgb(0.1, 0.14, 0.22);
+  const lightBg = rgb(0.95, 0.97, 0.99);
+
+  page.drawText('SOLICITUD DE COTIZACION TECNICA A PROVEEDOR (RFQ)', { x: 36, y: height - 48, size: 12.5, font: bold, color: blue });
+  page.drawText(`Codigo: ${safeText(params.rfqCode)}  |  Fecha: ${new Date().toLocaleDateString('es-PE')}`, {
+    x: 36,
+    y: height - 64,
+    size: 9,
+    font,
+    color: dark,
+  });
+  page.drawText(`Solicitante: ${safeText(params.company.companyName)} (RUC ${safeText(params.company.ruc)})`, {
+    x: 36,
+    y: height - 80,
+    size: 8.5,
+    font: bold,
+    color: dark,
+  });
+  page.drawText(`Contacto: ${safeText(params.company.attentionName)}  |  Tel: ${safeText(params.company.phone)}  |  ${safeText(params.company.email)}`, {
+    x: 36,
+    y: height - 94,
+    size: 8.5,
+    font,
+    color: dark,
+  });
+  page.drawText(`Proyecto: Sistema ${safeText(params.systemType)}  |  Zona: ${safeText(params.location)}`, {
+    x: 36,
+    y: height - 112,
+    size: 9,
+    font: bold,
+    color: blue,
+  });
+
+  let y = height - 140;
+  page.drawRectangle({ x: 36, y, width: width - 72, height: 18, color: blue });
+  page.drawText('PARAMETRO / EQUIPO REQUERIDO', { x: 44, y: y + 5, size: 8.5, font: bold, color: rgb(1, 1, 1) });
+  page.drawText('ESPECIFICACION TECNICA A COTIZAR', { x: 250, y: y + 5, size: 8.5, font: bold, color: rgb(1, 1, 1) });
+  y -= 18;
+
+  params.specs.forEach((s, idx) => {
+    if (idx % 2 === 1) {
+      page.drawRectangle({ x: 36, y: y - 4, width: width - 72, height: 17, color: lightBg });
+    }
+    page.drawText(safeText(s.label).slice(0, 34), { x: 44, y, size: 8.5, font: bold, color: dark });
+    page.drawText(safeText(s.value).slice(0, 56), { x: 250, y, size: 8.5, font, color: dark });
+    y -= 17;
+  });
+
+  y -= 16;
+  page.drawText('CONSIDERACIONES TECNICAS Y DE DESPACHO:', { x: 36, y, size: 9, font: bold, color: blue });
+  y -= 14;
+  for (const n of params.notes) {
+    for (const line of wrapLines(`- ${n}`, 92)) {
+      if (y < 40) break;
+      page.drawText(line, { x: 36, y, size: 8, font, color: dark });
+      y -= 11;
+    }
+  }
+
+  const bytes = await doc.save();
+  const blob = new Blob([new Uint8Array(bytes)], { type: 'application/pdf' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `RFQ-TECNICO-${safeText(params.rfqCode)}.pdf`;
+  a.click();
+  URL.revokeObjectURL(url);
+}

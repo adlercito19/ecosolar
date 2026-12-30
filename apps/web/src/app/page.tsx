@@ -19,16 +19,17 @@ import { useAppRole } from '@/components/AppShell';
 
 export default function DashboardPage() {
   const { canSeeCosts, isOnline } = useAppRole();
-  const [stats, setStats] = useState({ visits: 0, products: 0, quotes: 0, pendingSync: 0 });
+  const [stats, setStats] = useState({ clients: 0, products: 0, quotes: 0, pendingSync: 0 });
 
   useEffect(() => {
     Promise.all([
+      offlineDb.clients.count(),
       offlineDb.visits.count(),
       offlineDb.catalog.count(),
       offlineDb.quotes.count(),
       offlineDb.visits.filter((v) => !v.synced).count(),
-    ]).then(([visits, products, quotes, pendingSync]) => {
-      setStats({ visits, products, quotes, pendingSync });
+    ]).then(([clientsCount, visitsCount, products, quotes, pendingSync]) => {
+      setStats({ clients: Math.max(clientsCount, visitsCount), products, quotes, pendingSync });
     });
   }, []);
 
@@ -51,8 +52,8 @@ export default function DashboardPage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link href="/visitas" className="btn-solar-lime text-sm">
-              <MapPin className="h-4 w-4" /> Nueva Visita en Campo
+            <Link href="/clientes?nuevo=1" className="btn-solar-lime text-sm">
+              <MapPin className="h-4 w-4" /> Nuevo Cliente
             </Link>
             <Link href="/dimensionador" className="btn-solar-blue text-sm">
               <Calculator className="h-4 w-4" /> Dimensionar Ahora
@@ -64,9 +65,9 @@ export default function DashboardPage() {
       {/* KPI Cards */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="solar-card p-4">
-          <p className="text-xs text-slate-400">Visitas Registradas</p>
-          <p className="font-display text-2xl font-extrabold text-white mt-1">{stats.visits}</p>
-          <p className="text-[11px] text-sky-400 mt-1">GPS + Fotos + Cargas</p>
+          <p className="text-xs text-slate-400">Clientes y Proyectos</p>
+          <p className="font-display text-2xl font-extrabold text-white mt-1">{stats.clients}</p>
+          <p className="text-[11px] text-sky-400 mt-1">Suministro e Instalación</p>
         </div>
         <div className="solar-card p-4">
           <p className="text-xs text-slate-400">Equipos en Catálogo</p>
@@ -93,18 +94,18 @@ export default function DashboardPage() {
 
       {/* Quick Action Modules */}
       <section className="grid md:grid-cols-3 gap-4">
-        <Link href="/visitas" className="solar-card p-5 group flex flex-col justify-between gap-4">
+        <Link href="/clientes?nuevo=1" className="solar-card p-5 group flex flex-col justify-between gap-4">
           <div className="space-y-2">
             <div className="h-10 w-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center">
               <MapPin className="h-5 w-5" />
             </div>
-            <h2 className="font-display text-base font-bold text-white">1. Visita de Campo Rural</h2>
+            <h2 className="font-display text-base font-bold text-white">1. Nuevo Cliente / Visita Técnica</h2>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Captura GPS y HSP automático en Perú sin internet, recibo de luz o cuadro de cargas 24h con picos de arranque, fotos del techo/tablero y notas.
+              Elige si el cliente quiere Solo Suministro o Suministro e Instalación: registra DNI/RUC, Google Maps GPS, recibo, cargas, techo satelital y fotos offline.
             </p>
           </div>
           <span className="text-xs font-semibold text-sky-400 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-            Abrir formulario offline <ArrowRight className="h-3.5 w-3.5" />
+            Registrar nuevo cliente <ArrowRight className="h-3.5 w-3.5" />
           </span>
         </Link>
 
