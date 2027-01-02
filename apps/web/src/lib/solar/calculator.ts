@@ -48,6 +48,18 @@ export const STRICT_ENGINEERING_KNOBS: SizingKnobs = {
   pumpOversizeFactor: 1.4,
 };
 
+export interface NightAutonomyEstimate {
+  usableAcKwh: number;
+  nightDemandKwh: number;
+  avgNightWatts: number;
+  estimatedHours: number;
+  hoursLight: number;
+  hoursTypical: number;
+  hoursHeavy: number;
+  switchoverTimeLabel: string;
+  reachesSunrise: boolean;
+}
+
 export interface SizingProposal {
   id: 'P1' | 'P2';
   title: string;
@@ -61,6 +73,7 @@ export interface SizingProposal {
   batteryCount: number;
   batteryKwh: number;
   batteryLabel: string;
+  nightAutonomy?: NightAutonomyEstimate;
   dailyKwhMin: number;
   dailyKwhMax: number;
   currentBillPen: number;
@@ -95,6 +108,66 @@ export function costInPenNet(item: CatalogItem, penPerUsd: number): number {
 
 function round2(n: number): number {
   return Math.round(n * 100) / 100;
+}
+
+function formatClockFrom1800(hoursElapsed: number): string {
+  const totalMins = Math.round(18 * 60 + hoursElapsed * 60) % (24 * 60);
+  const h24 = Math.floor(totalMins / 60);
+  const mins = Math.round((totalMins % 60) / 5) * 5;
+  const adjH24 = mins === 60 ? (h24 + 1) % 24 : h24;
+  const adjMins = mins === 60 ? 0 : mins;
+  const suffix = adjH24 >= 12 ? 'p.m.' : 'a.m.';
+  const h12 = adjH24 % 12 === 0 ? 12 : adjH24 % 12;
+  return `${h12}:${String(adjMins).padStart(2, '0')} ${suffix}`;
+}
+
+/**
+ * Estima la duración real nocturna (horas desde las 6:00 p.m.) antes de pasar a red eléctrica.
+ * Considera DoD, eficiencia inversor DC→AC (92%) y autoconsumo en vacío (~45 W).
+ */
+export function estimateNightAutonomy(params: {
+  batteryKwh: number;
+  dodPct: number;
+  dailyKwh: number;
+  nightSharePct: number;
+  inverterIdleW?: number;
+}): NightAutonomyEstimate | undefined {
+  const { batteryKwh, dodPct, dailyKwh, nightSharePct, inverterIdleW = 45 } = params;
+  if (batteryKwh <= 0 || dailyKwh <= 0) return undefined;
+
+  const dod = Math.min(0.95, Math.max(0.45, dodPct / 100));
+  const usableAcKwh = round2(batteryKwh * dod * 0.92);
+  const nightHoursWindow = 12.5; // 6:00 p.m. -> 6:30 a.m. en Perú
+
+  const calcHours = (sharePct: number, extraWatts = 0) => {
+    const demandKwh = dailyKwh * (sharePct / 100);
+    const houseW = (demandKwh * 1000) / nightHoursWindow;
+    const totalW = Math.max(120, houseW + inverterIdleW + extraWatts);
+    return Math.min(24, Math.round((usableAcKwh / (totalW / 1000)) * 10) / 10);
+  };
+
+  const nightDemandKwh = round2(dailyKwh * (nightSharePct / 100));
+  const avgNightWatts = Math.round((nightDemandKwh * 1000) / nightHoursWindow + inverterIdleW);
+  const estimatedHours = calcHours(nightSharePct);
+  const hoursLight = calcHours(35);
+  const hoursTypical = calcHours(48);
+  const hoursHeavy = calcHours(40, 1000);
+  const reachesSunrise = estimatedHours >= nightHoursWindow;
+  const switchoverTimeLabel = reachesSunrise
+    ? 'Cubre toda la noche (hasta 6:30 a.m.+)'
+    : `~${formatClockFrom1800(estimatedHours)}`;
+
+  return {
+    usableAcKwh,
+    nightDemandKwh,
+    avgNightWatts,
+    estimatedHours,
+    hoursLight,
+    hoursTypical,
+    hoursHeavy,
+    switchoverTimeLabel,
+    reachesSunrise,
+  };
 }
 
 /**
@@ -447,6 +520,12 @@ export function calculateSolarProposals(
         : round2(Math.min(avoidableBillPen, usableMonth * marginalTariff));
     const estimatedNewBillPen = Math.max(fixedGridChargesPen, round2(currentBillPen - monthlySavingsPen));
     const paybackYears = monthlySavingsPen > 0 ? round2(totalPen / (monthlySavingsPen * 12)) : 0;
+    const nightAutonomy = estimateNightAutonomy({
+      batteryKwh,
+      dodPct: knobs.dodPct,
+      dailyKwh: baseDailyKwh,
+      nightSharePct: knobs.nightSharePct,
+    });
 
     return {
       id,
@@ -461,6 +540,7 @@ export function calculateSolarProposals(
       batteryCount,
       batteryKwh,
       batteryLabel,
+      nightAutonomy,
       dailyKwhMin,
       dailyKwhMax,
       currentBillPen,

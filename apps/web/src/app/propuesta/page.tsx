@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Sun, CheckCircle2, BatteryCharging, Zap, TrendingUp, PenTool, RotateCcw, Send } from 'lucide-react';
+import { Sun, CheckCircle2, BatteryCharging, Zap, TrendingUp, PenTool, RotateCcw, Send, Moon } from 'lucide-react';
 
 interface SharedProposalOption {
   title: string;
@@ -13,6 +13,9 @@ interface SharedProposalOption {
   inverterLabel: string;
   batteryKwh: number;
   batteryLabel: string;
+  nightAutonomyHours?: number;
+  nightSwitchoverLabel?: string;
+  nightReachesSunrise?: boolean;
   dailyKwhMin: number;
   dailyKwhMax: number;
   monthlySavingsPen: number;
@@ -49,6 +52,9 @@ const FALLBACK_PAYLOAD: SharedPayload = {
       inverterLabel: 'Inversor Gospower 6kW MPPT 120A',
       batteryKwh: 5.12,
       batteryLabel: '1× Litio LiFePO4 48V 100Ah (5.12 kWh)',
+      nightAutonomyHours: 9.6,
+      nightSwitchoverLabel: '~3:35 a.m.',
+      nightReachesSunrise: false,
       dailyKwhMin: 13.3,
       dailyKwhMax: 17.8,
       monthlySavingsPen: 345,
@@ -66,6 +72,9 @@ const FALLBACK_PAYLOAD: SharedPayload = {
       inverterLabel: 'Inversor Híbrido Deye 6kW Inyección Cero',
       batteryKwh: 10.24,
       batteryLabel: '2× Litio LiFePO4 48V 100Ah (10.24 kWh)',
+      nightAutonomyHours: 19.3,
+      nightSwitchoverLabel: 'Cubre toda la noche (hasta 6:30 a.m.+)',
+      nightReachesSunrise: true,
       dailyKwhMin: 17.8,
       dailyKwhMax: 23.5,
       monthlySavingsPen: 345,
@@ -240,6 +249,15 @@ function PropuestaContent() {
               <p className="flex items-center gap-2"><Zap className="h-3.5 w-3.5 text-sky-400" /> {o.inverterLabel}</p>
               {o.batteryKwh > 0 && (
                 <p className="flex items-center gap-2"><BatteryCharging className="h-3.5 w-3.5 text-emerald-400" /> {o.batteryLabel}</p>
+              )}
+              {o.nightAutonomyHours && o.nightAutonomyHours > 0 && (
+                <p className="flex items-center gap-2 text-indigo-300">
+                  <Moon className="h-3.5 w-3.5 shrink-0" />
+                  <span>
+                    Autonomía nocturna: <strong>~{o.nightAutonomyHours} h</strong>{' '}
+                    ({o.nightReachesSunrise ? 'cubre hasta el amanecer' : `red entra ${o.nightSwitchoverLabel}`})
+                  </span>
+                </p>
               )}
             </div>
           </button>

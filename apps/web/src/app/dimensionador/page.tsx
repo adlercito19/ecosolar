@@ -18,6 +18,7 @@ import {
   RotateCcw,
   Share2,
   ClipboardList,
+  Moon,
 } from 'lucide-react';
 import {
   CATEGORY_LABELS,
@@ -39,6 +40,7 @@ import {
   calculateSolarProposals,
   COMMERCIAL_PERU_KNOBS,
   costInPenNet,
+  estimateNightAutonomy,
   STRICT_ENGINEERING_KNOBS,
   type SizingKnobs,
 } from '@/lib/solar/calculator';
@@ -230,6 +232,32 @@ function DimensionadorContent() {
     [tariffCode, baseActive],
   );
 
+  // Live night autonomy reacting immediately to BOM battery edits & DoD / % Nocturno sliders
+  const liveNightAutonomy = useMemo(() => {
+    const batRows = activeItems.filter((i) => i.category === 'BATTERY');
+    const liveBatKwh =
+      batRows.length > 0
+        ? batRows.reduce((sum, r) => {
+            const cat = catalog.find((c) => c.id === r.catalogId);
+            const unitKwh = Number(cat?.specs.kwh ?? 5.12);
+            return sum + unitKwh * r.qty;
+          }, 0)
+        : (baseActive?.batteryKwh ?? 0);
+    const validMonths = visit.monthlyKwh.filter((m) => m > 0);
+    const avgMonthKwh = validMonths.length > 0 ? validMonths.reduce((a, b) => a + b, 0) / validMonths.length : 0;
+    const loadsDayKwh = visit.loads.reduce((a, l) => a + (l.qty * l.watts * (l.hoursDay + l.hoursNight)) / 1000, 0);
+    const dailyKwh = Math.max(avgMonthKwh / 30, loadsDayKwh, 8);
+    return {
+      liveBatKwh: round2(liveBatKwh),
+      estimate: estimateNightAutonomy({
+        batteryKwh: liveBatKwh,
+        dodPct: knobs.dodPct,
+        dailyKwh,
+        nightSharePct: knobs.nightSharePct,
+      }),
+    };
+  }, [activeItems, catalog, baseActive, visit.monthlyKwh, visit.loads, knobs.dodPct, knobs.nightSharePct]);
+
   function shareInteractiveProposal() {
     const payload = {
       company: company.companyName,
@@ -238,23 +266,29 @@ function DimensionadorContent() {
       location: `${visit.district}, ${visit.department}`,
       penPerUsd,
       tariffLabel: PERU_TARIFFS[tariffCode].label,
-      options: proposals.map((p, idx) => ({
-        title: p.title,
-        badge: p.badge,
-        pvKwp: p.pvKwp,
-        panelCount: p.panelCount,
-        panelWatts: p.panelWatts,
-        inverterLabel: p.inverterLabel,
-        batteryKwh: p.batteryKwh,
-        batteryLabel: p.batteryLabel,
-        dailyKwhMin: p.dailyKwhMin,
-        dailyKwhMax: p.dailyKwhMax,
-        monthlySavingsPen: Math.round(p.monthlySavingsPen + peakShaving.totalMonthlyPeakShavingPen),
-        currentBillPen: p.currentBillPen,
-        newBillPen: p.estimatedNewBillPen,
-        totalPen: idx === selectedIdx ? liveTotals.totalPen : p.totalPen,
-        paybackYears: p.paybackYears,
-      })),
+      options: proposals.map((p, idx) => {
+        const auto = idx === selectedIdx ? liveNightAutonomy.estimate : p.nightAutonomy;
+        return {
+          title: p.title,
+          badge: p.badge,
+          pvKwp: p.pvKwp,
+          panelCount: p.panelCount,
+          panelWatts: p.panelWatts,
+          inverterLabel: p.inverterLabel,
+          batteryKwh: idx === selectedIdx ? liveNightAutonomy.liveBatKwh : p.batteryKwh,
+          batteryLabel: p.batteryLabel,
+          nightAutonomyHours: auto?.estimatedHours,
+          nightSwitchoverLabel: auto?.switchoverTimeLabel,
+          nightReachesSunrise: auto?.reachesSunrise,
+          dailyKwhMin: p.dailyKwhMin,
+          dailyKwhMax: p.dailyKwhMax,
+          monthlySavingsPen: Math.round(p.monthlySavingsPen + peakShaving.totalMonthlyPeakShavingPen),
+          currentBillPen: p.currentBillPen,
+          newBillPen: p.estimatedNewBillPen,
+          totalPen: idx === selectedIdx ? liveTotals.totalPen : p.totalPen,
+          paybackYears: p.paybackYears,
+        };
+      }),
     };
     const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))))
       .replace(/\+/g, '-')
@@ -906,10 +940,73 @@ function DimensionadorContent() {
                       <p className="text-[10px] text-slate-400">ahorro est.</p>
                     </div>
                   </div>
+                  {(() => {
+                    const auto = selected ? liveNightAutonomy.estimate : p.nightAutonomy;
+                    if (!auto) return null;
+                    return (
+                      <div className="mt-3 rounded-xl bg-[#0B1222]/90 border border-slate-800 px-3 py-2 flex items-center justify-between gap-2 text-[11px]">
+                        <span className="inline-flex items-center gap-1.5 text-slate-300">
+                          <Moon className="h-3.5 w-3.5 text-indigo-400 shrink-0" />
+                          <span>
+                            Batería de noche: <strong className="text-white">~{auto.estimatedHours} h</strong>
+                          </span>
+                        </span>
+                        <span className={auto.reachesSunrise ? 'text-emerald-400 font-semibold' : 'text-amber-300 font-semibold'}>
+                          {auto.reachesSunrise ? 'Hasta el amanecer' : `Red entra ${auto.switchoverTimeLabel}`}
+                        </span>
+                      </div>
+                    );
+                  })()}
                 </button>
               );
             })}
           </div>
+
+          {/* Live Night Autonomy Breakdown Card */}
+          {liveNightAutonomy.estimate && (
+            <div className="solar-card p-4 border-indigo-500/35 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5">
+                  <div className="h-9 w-9 rounded-xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-300 shrink-0">
+                    <Moon className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold text-white">
+                      Autonomía Nocturna Estimada ({liveNightAutonomy.liveBatKwh} kWh · DoD {knobs.dodPct}% →{' '}
+                      <span className="text-emerald-400">{liveNightAutonomy.estimate.usableAcKwh} kWh AC útiles</span>)
+                    </p>
+                    <p className="text-[11px] text-slate-400">
+                      Desde las 6:00 p.m. (fin de sol) con consumo nocturno {knobs.nightSharePct}% (~{liveNightAutonomy.estimate.avgNightWatts} W prom. inc. inversor).
+                    </p>
+                  </div>
+                </div>
+                <div className="text-right">
+                  <p className="font-display text-lg font-black text-indigo-300">
+                    ~{liveNightAutonomy.estimate.estimatedHours} horas
+                  </p>
+                  <p className={`text-[11px] font-semibold ${liveNightAutonomy.estimate.reachesSunrise ? 'text-emerald-400' : 'text-amber-300'}`}>
+                    {liveNightAutonomy.estimate.reachesSunrise
+                      ? liveNightAutonomy.estimate.switchoverTimeLabel
+                      : `Traspaso a red aprox.: ${liveNightAutonomy.estimate.switchoverTimeLabel}`}
+                  </p>
+                </div>
+              </div>
+              <div className="grid grid-cols-3 gap-2 text-[11px]">
+                <div className="rounded-xl bg-slate-900/80 border border-slate-800 px-3 py-2">
+                  <p className="text-slate-400">Noche ligera (35%)</p>
+                  <p className="font-bold text-emerald-300">~{liveNightAutonomy.estimate.hoursLight} h</p>
+                </div>
+                <div className="rounded-xl bg-slate-900/80 border border-slate-800 px-3 py-2">
+                  <p className="text-slate-400">Noche familiar (48%)</p>
+                  <p className="font-bold text-sky-300">~{liveNightAutonomy.estimate.hoursTypical} h</p>
+                </div>
+                <div className="rounded-xl bg-slate-900/80 border border-slate-800 px-3 py-2">
+                  <p className="text-slate-400">Con A/C o terma (+1 kW)</p>
+                  <p className="font-bold text-amber-300">~{liveNightAutonomy.estimate.hoursHeavy} h</p>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Peak-Shaving Banner for Commercial/Industrial Tariffs (BT4 / MT3 / MT2) */}
           {peakShaving.totalMonthlyPeakShavingPen > 0 && (
